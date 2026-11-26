@@ -1,0 +1,124 @@
+% Academic Beamer theme for BUET talks: navy + gold, 16:9. No red accents.
+\mode<presentation>
+
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{booktabs}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shadows}
+
+% ---------- Colours ----------
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{navydark}{HTML}{14273F}
+\definecolor{navymid}{HTML}{3A5683}
+\definecolor{navylight}{HTML}{EEF2F8}
+\definecolor{steel}{HTML}{D5DDEA}
+\definecolor{gold}{HTML}{C9A227}
+\definecolor{golddark}{HTML}{8C6D12}
+\definecolor{goldlight}{HTML}{FBF5E3}
+\definecolor{good}{HTML}{0F766E}   % teal: truthful / positive
+\definecolor{warn}{HTML}{B45309}   % amber-brown: sycophantic / negative
+\definecolor{softgray}{HTML}{6B7280}
+
+\setbeamercolor{normal text}{fg=black!85,bg=white}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{alerted text}{fg=warn}
+\setbeamercolor{frametitle}{fg=white,bg=navy}
+\setbeamercolor{foot left}{fg=white,bg=navy}
+\setbeamercolor{foot mid}{fg=navy,bg=steel}
+\setbeamercolor{foot right}{fg=white,bg=softgray}
+
+\setbeamercolor{block title}{fg=white,bg=navy}
+\setbeamercolor{block body}{fg=black!85,bg=navylight}
+\setbeamercolor{block title example}{fg=white,bg=good}
+\setbeamercolor{block body example}{fg=black!85,bg=good!7}
+
+% ---------- Fonts ----------
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{footline}{size=\tiny}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+
+% ---------- Templates ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize item}{\textcolor{gold}{\scriptsize$\blacktriangleright$}}
+\setbeamertemplate{itemize subitem}{\textcolor{navy}{\tiny$\blacksquare$}}
+\setbeamertemplate{enumerate items}[circle]
+\setbeamersize{text margin left=0.8cm,text margin right=0.8cm}
+
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=1.8em,dp=0.7em,leftskip=0.8cm,rightskip=0.6cm]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
+  \nointerlineskip
+  \hbox{\color{gold}\rule{\paperwidth}{1.5pt}}%
+  \vskip0.15em
+}
+
+% Section bar at the top (clickable)
+\setbeamercolor{section in head/foot}{fg=navy,bg=navylight}
+\setbeamerfont{section in head/foot}{size=\fontsize{7}{8.5}\selectfont}
+\setbeamertemplate{section in head/foot}{\textcolor{navy}{\bfseries\insertsectionhead}}
+\setbeamertemplate{section in head/foot shaded}{\textcolor{navymid!55}{\insertsectionhead}}
+\setbeamertemplate{headline}{%
+  \leavevmode
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.2ex,dp=0.8ex]{section in head/foot}%
+    \usebeamerfont{section in head/foot}%
+    \insertsectionnavigationhorizontal{\paperwidth}{\hskip0pt plus1fill}{\hskip0pt plus1fill}%
+  \end{beamercolorbox}%
+}
+
+% Footer: authors | title | page number (gold, not red)
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.28\paperwidth,ht=2.4ex,dp=1ex,leftskip=1em]{foot left}%
+      \usebeamerfont{footline}\insertshortauthor
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.62\paperwidth,ht=2.4ex,dp=1ex,center]{foot mid}%
+      \usebeamerfont{footline}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.10\paperwidth,ht=2.4ex,dp=1ex,center]{foot right}%
+      \usebeamerfont{footline}\bfseries\insertframenumber\,/\,\inserttotalframenumber
+    \end{beamercolorbox}}%
+}
+
+% ---------- Helpers ----------
+\newcommand{\hl}[1]{\textcolor{warn}{\textbf{#1}}}
+\newcommand{\ok}[1]{\textcolor{good}{\textbf{#1}}}
+
+% \paperfig[options]{file}{number}{title}: image with "Figure N: title" underneath
+\newcommand{\paperfig}[4][width=\linewidth]{%
+  {\centering
+   \fcolorbox{steel}{white}{\includegraphics[#1]{#2}}\par\vspace{3pt}
+   {\footnotesize\textcolor{navy}{\textbf{Figure #3:}}\ #4}\par}}
+
+% \stat[width]{colour}{big number}{explanation}
+\newcommand{\stat}[4][3.9cm]{%
+  \tikz\node[draw=#2!70, fill=#2!6, rounded corners=3pt, line width=0.7pt,
+             inner xsep=5pt, inner ysep=3pt, text width=#1, align=left]
+   {{\color{#2}\bfseries\large #3\par}\vspace{1pt}%
+    {\scriptsize\linespread{1}\selectfont\hyphenpenalty=10000\exhyphenpenalty=10000 #4\par}};}
+
+% \card[height]{colour}{title}{body}
+\newcommand{\card}[4][2.4cm]{%
+  \tikz\node[draw=#2, fill=#2!6, rounded corners=4pt, line width=0.8pt, inner sep=6pt]
+    {\parbox[t][#1][t]{\dimexpr\linewidth-14pt\relax}{\raggedright
+      {\color{#2}\bfseries #3}\par\vspace{3pt}\small #4}};}
+
+% \takeaway{text}: slim gold band for the one-line message of a slide
+\newcommand{\takeaway}[1]{%
+  \par\vspace{3pt}\noindent
+  \tikz\node[fill=goldlight, draw=gold, line width=0.6pt, rounded corners=2pt,
+             inner sep=4pt, text width=\dimexpr\linewidth-10pt\relax, align=center]
+   {\small\textcolor{golddark}{\textbf{Takeaway:}}\ #1};\par}
+
+\tikzset{
+  box/.style    ={draw=navy, fill=navylight, rounded corners=3pt, line width=0.8pt,
+                  align=center, font=\footnotesize, inner sep=4pt},
+  boxgold/.style={box, draw=gold, fill=goldlight},
+  boxgood/.style={box, draw=good, fill=good!8},
+  boxwarn/.style={box, draw=warn, fill=warn!8},
+  arr/.style    ={-{Stealth[length=2.2mm]}, line width=0.9pt, draw=navy!85},
+}
+
+\mode<all>
