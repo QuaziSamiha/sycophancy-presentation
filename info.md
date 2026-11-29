@@ -32,3 +32,9 @@ keep the following sections
     - keep contribution
     - any limitation (only if the paper mentioned, if not then please not add this part)
     - corresponding figures
+
+# Basic Instruction
+- always use the same figure title for slide image if it is taken from the paper 'all-you-need-is-one-capsule-prompt-tuning-with-a-single-vector-Paper-Conference_compressed'.
+- figure title will be bold character
+- if any concept, idea, image, etc. is taken from paper, mention the source of the paper
+- after every change use 'Tectonic' compiler to see it. [](/tectonic-compilation.md)

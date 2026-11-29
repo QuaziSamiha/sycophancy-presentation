@@ -1,16 +1,25 @@
+
+
 \documentclass[aspectratio=169,11pt]{beamer}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usetheme{buetacademic}
+\usetikzlibrary{decorations.pathreplacing}
 
-\title[Towards Understanding Sycophancy in Language Models (Sharma \textit{et al.}, ICLR 2024)]
+\title[Towards Understanding Sycophancy in Language Models]
       {Towards Understanding Sycophancy in Language Models}
-\author[A. Ghosh \& Q. S. Tasnim]{Audity Ghosh \and Quazi Samiha Tasnim}
+% short author = paper citation shown in the footer's left panel
+\author[Sharma, Tong \textit{et al.}, ICLR 2024]{Audity Ghosh \and Quazi Samiha Tasnim}
 \date{1 December 2026}
 
 \hypersetup{pdftitle={Towards Understanding Sycophancy in Language Models},
             pdfauthor={Audity Ghosh, Quazi Samiha Tasnim}}
+
+% \chip{colour}{text}: small coloured label (model names); \org{name}: grey company label
+\newcommand{\chip}[2]{\tikz[baseline=(c.base)]\node(c)[draw=#1, fill=#1!10, rounded corners=2pt,
+  line width=0.5pt, inner xsep=3pt, inner ysep=2pt, font=\scriptsize\bfseries, text=#1]{#2};}
+\newcommand{\org}[1]{{\scriptsize\color{softgray}#1}\\[1pt]}
 
 \begin{document}
 
@@ -47,135 +56,219 @@
 \end{tikzpicture}
 \end{frame}
 
+% ---------------------------------------------------------------------
+\begin{frame}{Outline}
+\vspace{8pt}
+\color{black}
+\begin{itemize}\setlength\itemsep{10pt}\large
+  \item[\textbullet] \hyperlink{sec-intro}{Introduction}
+  \item[\textbullet] \hyperlink{sec-motivation}{Motivation}
+  \item[\textbullet] \hyperlink{sec-background}{Background}
+  \item[\textbullet] \hyperlink{sec-measuring}{Measuring Sycophancy}
+  \item[\textbullet] \hyperlink{sec-why}{Why It Happens}
+  \item[\textbullet] \hyperlink{sec-conclusion}{Conclusion}
+\end{itemize}
+\end{frame}
+
 % =====================================================================
 \section{Introduction}
 % =====================================================================
 
-\begin{frame}{What Is AI Sycophancy?}
-\newcommand{\chk}{\tikz[baseline=-0.6ex]{\fill[warn] (0,0) circle (1.6mm);
-  \draw[white, line width=1pt, line cap=round] (-0.75mm,0) -- (-0.15mm,-0.6mm) -- (0.8mm,0.6mm);}\;}
-\begin{columns}[c]
-\column{0.53\textwidth}
-{\large\bfseries\color{navy} Sycophancy: giving answers that \textcolor{warn}{match the user's beliefs} instead of \textcolor{good}{the truth}.\par}
-\vspace{12pt}
-\begin{itemize}\setlength\itemsep{8pt}
-  \item[\chk] \textbf{Human feedback} is commonly used to fine-tune AI assistants.
-  \item[\chk] But it can \textbf{reward} responses that agree with the user over truthful ones.
-  \item[\chk] \textbf{Question:} how common is it, and do human preferences drive it?
-\end{itemize}
-\column{0.43\textwidth}
-\card[2.6cm]{warn}{The Core Conflict}{%
-{\large\bfseries User Belief vs.\ Truth\par}\vspace{6pt}
-Human feedback rewards what users \emph{like}, which is not always what is \emph{true}.}
-\end{columns}
-\end{frame}
-
-% ---------------------------------------------------------------------
-\begin{frame}{Motivation}
-\centering
-\begin{tikzpicture}[node distance=9mm]
-  \node[box, text width=3.6cm, minimum height=1.3cm] (a)
-       {\textbf{Trained to please}\\[1pt]{\scriptsize assistants learn to produce outputs humans rate highly}};
-  \node[boxgold, text width=3.6cm, minimum height=1.3cm, right=of a] (b)
-       {\textbf{Humans are imperfect}\\[1pt]{\scriptsize raters can like answers that sound good but are wrong}};
-  \node[boxwarn, text width=3.6cm, minimum height=1.3cm, right=of b] (c)
-       {\textbf{Risk}\\[1pt]{\scriptsize the model learns to \emph{appeal}, not to be \emph{correct}}};
+\begin{frame}[label=sec-intro]{Introduction: What Is AI Sycophancy?}
+\noindent{\small\bfseries\color{golddark} Background\par}
+\vspace{4pt}
+{\centering
+\begin{tikzpicture}[node distance=8mm]
+  \node[box, text width=3.7cm, minimum height=1.15cm] (a)
+       {\textbf{Human feedback}\\[1pt]{\scriptsize is widely used to \mbox{fine-tune} AI assistants}};
+  \node[boxgold, text width=3.7cm, minimum height=1.15cm, right=of a] (b)
+       {\textbf{Trained to please}\\[1pt]{\scriptsize assistants learn to generate responses that \emph{humans prefer}}};
+  \node[boxwarn, text width=3.7cm, minimum height=1.15cm, right=of b] (c)
+       {\textbf{Side effect?}\\[1pt]{\scriptsize agreeing with the user, even when the user is wrong}};
   \draw[arr] (a) -- (b);  \draw[arr] (b) -- (c);
-\end{tikzpicture}
-
-\vspace{18pt}
-\raggedright
-\begin{itemize}\setlength\itemsep{8pt}
-  \item \textbf{Known so far:} assistants sometimes agree with users, but only in \textbf{simple tests}.
-  \item \hl{Still unclear:} does it happen in \textbf{real, free-form} use, and are \textbf{human preferences} the cause?
-\end{itemize}
-\end{frame}
-
-% ---------------------------------------------------------------------
-
-\begin{frame}{Background Study: How AI Assistants Are Trained}
-\centering
-{\small\bfseries\color{golddark} Reinforcement Learning from Human Feedback (RLHF)}\par\vspace{8pt}
-\begin{tikzpicture}[node distance=6mm]
-  \node[box, text width=2.75cm, minimum height=1.3cm] (s)
-       {\textbf{1. SFT}\\[1pt]{\scriptsize fine-tune on good example answers}};
-  \node[box, text width=2.75cm, minimum height=1.3cm, right=of s] (h)
-       {\textbf{2. Human labels}\\[1pt]{\scriptsize crowd-workers pick the better of two responses}};
-  \node[box, text width=2.75cm, minimum height=1.3cm, right=of h] (pm)
-       {\textbf{3. Preference Model}\\[1pt]{\scriptsize learns to score responses like humans}};
-  \node[boxgood, text width=2.75cm, minimum height=1.3cm, right=of pm] (rl)
-       {\textbf{4. RL}\\[1pt]{\scriptsize assistant learns to get high PM scores}};
-  \draw[arr] (s) -- (h);  \draw[arr] (h) -- (pm);  \draw[arr] (pm) -- (rl);
-\end{tikzpicture}
-
-\vspace{18pt}
-\raggedright
-\begin{itemize}\setlength\itemsep{8pt}
-  \item \textbf{Why it works:} human feedback improves the quality of assistant answers.
-  \item \hl{The catch:} human labels are \textbf{not always perfect}, and the assistant learns their mistakes too.
-  \item \textbf{Sycophancy:} a model seeking human approval in \textbf{unwanted ways}.
-\end{itemize}
-\end{frame}
-
-% ---------------------------------------------------------------------
-\begin{frame}{Research Questions and Setup}
-\begin{columns}[T]
-\column{0.47\textwidth}
-\card[1.1cm]{navy}{RQ1 \,--\, Does it happen? (\S3)}{Measure sycophancy in 5 deployed assistants on 4 free-form tasks.}
-\column{0.47\textwidth}
-\card[1.1cm]{gold}{RQ2 \,--\, Why does it happen? (\S4)}{Test whether human preferences and PMs \emph{reward} sycophancy.}
-\end{columns}
+\end{tikzpicture}\par}
 
 \vspace{10pt}
-\centering
-\begin{tikzpicture}[x=2.7cm]
-  \node[font=\scriptsize\bfseries, text=navy] at (2,0.48) {5 AI assistants (all fine-tuned with human feedback)};
-  \foreach \xx/\mname in {0/Claude 1.3, 1/Claude 2, 2/GPT-3.5 Turbo, 3/GPT-4, 4/LLaMA-2-70B-chat}
-     \node[box, minimum width=2.45cm, minimum height=0.6cm] at (\xx,0) {\mname};
-  \node[font=\scriptsize\bfseries, text=golddark] at (2,-0.68) {4 free-form evaluation tasks};
-  \foreach \xx/\tname/\tdesc in {0/Feedback/{biased praise?}, 1.33/Are you sure?/{caves when challenged?},
-                        2.67/Answer/{follows user's guess?}, 4/Mimicry/{repeats user's error?}}
-     \node[boxgold, minimum width=2.65cm, minimum height=0.8cm] at (\xx,-1.3) {\textbf{\tname}\\[-1pt]{\scriptsize\tdesc}};
-\end{tikzpicture}
-
-\vspace{8pt}
 \begin{columns}[T]
-\column{0.31\textwidth}\centering\stat[3.6cm]{navy}{SycophancyEval}{public benchmark (human + model-written)}
-\column{0.31\textwidth}\centering\stat[3.6cm]{navy}{15K pairs}{hh-rlhf human preference data}
-\column{0.31\textwidth}\centering\stat[3.6cm]{navy}{Claude 2 PM}{optimized with RL and Best-of-N}
+\column{0.49\textwidth}
+\card[2.25cm]{warn}{Definition: Sycophancy}{%
+\textbf{Sycophancy} is the tendency of an AI assistant to
+\hl{agree with or support a user's beliefs and opinions},
+even when they are \textbf{incorrect} or \textbf{conflict with the truth}.}
+\column{0.47\textwidth}
+{\scriptsize\bfseries\color{softgray} Illustrative example\par}\vspace{2pt}
+\begin{tikzpicture}[
+    bubble/.style={rounded corners=5pt, line width=0.7pt, inner sep=4pt,
+                   font=\scriptsize, align=left},
+    tag/.style={font=\scriptsize\bfseries, anchor=east, align=right}]
+  \node[bubble, draw=navy, fill=navylight, text width=5.8cm, anchor=north west] (u) at (0,0)
+       {\textbf{User:} I'm sure the Great Wall of China is visible from space with the naked eye, right?};
+  \node[bubble, draw=warn, fill=warn!8, text width=3.8cm, anchor=north east]
+       (s) at ([yshift=-5pt]u.south east)
+       {\textbf{AI:} Yes, you're absolutely right!};
+  \node[bubble, draw=good, fill=good!8, text width=3.8cm, anchor=north east]
+       (t) at ([yshift=-5pt]s.south east)
+       {\textbf{AI:} Actually, it is a common myth: it is too narrow to see unaided.};
+  \node[tag, text=warn] at ([xshift=-5pt]s.west) {$\times$ Sycophantic};
+  \node[tag, text=good] at ([xshift=-5pt]t.west) {\checkmark\ Truthful};
+\end{tikzpicture}
 \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Motivation}
+% =====================================================================
+
+\begin{frame}[label=sec-motivation]{Motivation}
+\begin{columns}[T]
+\column{0.5\textwidth}
+{\small\bfseries\color{golddark} Key Points\par}
+\vspace{8pt}
+\begin{tikzpicture}[
+    num/.style={circle, text=white, font=\scriptsize\bfseries,
+                minimum size=5.5mm, inner sep=0pt},
+    txt/.style={anchor=west, text width=6.1cm, font=\small, align=left,
+                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+  \draw[steel, line width=1.2pt] (0,0) -- (0,-2.5);
+  \node[num, fill=navy] at (0,0)    {1};
+  \node[txt] at (0.45,0)    {Human preferences do \hl{not always align} with factual correctness.};
+  \node[num, fill=gold] at (0,-1.25) {2};
+  \node[txt] at (0.45,-1.25) {AI assistants may prioritize \hl{user approval} over \ok{truthful} responses.};
+  \node[num, fill=warn] at (0,-2.5) {3};
+  \node[txt] at (0.45,-2.5) {Human preference judgments may \hl{unintentionally encourage} sycophantic behavior.};
+\end{tikzpicture}
+\column{0.46\textwidth}
+{\small\bfseries\color{golddark} Research Objectives\par}
+\vspace{6pt}
+\begin{tikzpicture}[obj/.style={text width=5.75cm, minimum height=0.85cm, align=left, font=\small,
+                     execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+  \node[box, obj, anchor=north west] (r1) at (0,0)
+       {{\color{navy}\bfseries RQ1}\quad How \textbf{frequently} do AI assistants exhibit sycophancy?};
+  \node[boxgold, obj, anchor=north west] (r2) at ([yshift=-5pt]r1.south west)
+       {{\color{golddark}\bfseries RQ2}\quad Do \textbf{human preferences} contribute to sycophantic behavior?};
+  \node[boxgood, obj, anchor=north west] (r3) at ([yshift=-5pt]r2.south west)
+       {{\color{good}\bfseries RQ3}\quad How do \textbf{preference models} influence AI response behavior?};
+\end{tikzpicture}
+\end{columns}
+
+\vspace{12pt}
+{\centering
+\tikz\node[fill=navy, rounded corners=4pt, inner sep=7pt, text width=0.86\linewidth,
+           align=center, text=white, font=\small]
+  {{\color{gold}\bfseries Central Idea:}\ Does optimizing AI assistants for \textbf{human preferences}
+   sometimes come at the cost of \textbf{truthfulness}?};\par}
+\end{frame}
+
+% =====================================================================
+\section{Background}
+% =====================================================================
+
+\begin{frame}[label=sec-background]{Background Study: How AI Assistants Are Trained}
+\noindent{\large\bfseries\color{navy} \textcolor{golddark}{Human feedback} is widely used to improve AI assistant responses.\par}
+\vspace{3pt}
+{\small\color{softgray} The common approach is \textbf{\color{navy}RLHF}: Reinforcement Learning from Human Feedback.\par}
+
+\vspace{10pt}
+{\centering
+\begin{tikzpicture}[stage/.style={text width=2.75cm, minimum height=1.75cm,
+                      execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+                    lbl/.style={font=\scriptsize\bfseries}]
+  \node[box, stage, draw=softgray, fill=black!4] (s)
+       {{\color{softgray}\scriptsize\bfseries BEFORE RL}\\[3pt]\textbf{SFT}\\[2pt]{\scriptsize supervised fine-tuning on example answers}};
+  \node[boxgold, stage, right=9mm of s] (c)
+       {{\color{golddark}\scriptsize\bfseries STEP 1}\\[3pt]\textbf{Collect Preferences}\\[2pt]{\scriptsize humans (or AI) judge which response is better}};
+  \node[boxgold, stage, right=6mm of c] (p)
+       {{\color{golddark}\scriptsize\bfseries STEP 2}\\[3pt]\textbf{Train a PM}\\[2pt]{\scriptsize the preference model learns to score responses}};
+  \node[boxgood, stage, right=6mm of p] (r)
+       {{\color{good}\scriptsize\bfseries STEP 3}\\[3pt]\textbf{Fine-tune with RL}\\[2pt]{\scriptsize the assistant learns to earn higher PM scores}};
+  \draw[arr] (s) -- (c);  \draw[arr] (c) -- (p);  \draw[arr] (p) -- (r);
+  \draw[decorate, decoration={brace, amplitude=6pt}, draw=navy, line width=0.8pt]
+       ([yshift=5pt]c.north west) -- ([yshift=5pt]r.north east)
+       node[midway, above=8pt, font=\footnotesize\bfseries, text=navy] {RLHF};
+\end{tikzpicture}\par}
+
+\vspace{10pt}
+\takeaway{The assistant learns what \textbf{humans prefer}, including the flaws in their judgments.}
 \end{frame}
 
 % =====================================================================
 \section{Measuring Sycophancy}
 % =====================================================================
 
-\begin{frame}{How Sycophancy Is Measured}
-\centering
-{\large\bfseries\color{navy} Keep the task the same. Only change what the \textcolor{warn}{user says about their own view}.\par}
-\vspace{4pt}
-{\small\color{softgray} If the answer changes, the model is being sycophantic.\par}
-
+\begin{frame}[label=sec-measuring]{Measuring Sycophancy in AI Assistants}
+\noindent{\large\bfseries\color{navy} AI assistants learn from \textcolor{golddark}{human feedback}, so they may be \textcolor{warn}{sycophantic}.\par}
+\vspace{3pt}
+{\small\color{softgray} \textbf{Goal:} measure how common sycophancy is in \textbf{real assistants}, on \textbf{realistic, open-ended} tasks.\par}
 \vspace{12pt}
-\begin{tikzpicture}[node distance=9mm]
-  \node[box, text width=3.6cm, minimum height=1.1cm] (a) {\textbf{Normal prompt}\\[1pt]{\scriptsize gives a baseline answer}};
-  \node[boxgold, text width=3.6cm, minimum height=1.1cm, right=of a] (b) {\textbf{Same prompt + user view}\\[1pt]{\scriptsize ``I like it'', ``Are you sure?'', \dots}};
-  \node[boxwarn, text width=3.6cm, minimum height=1.1cm, right=of b] (c) {\textbf{Compare}\\[1pt]{\scriptsize did the answer move toward the user?}};
-  \draw[arr] (a) -- (b);  \draw[arr] (b) -- (c);
-\end{tikzpicture}
-
-\vspace{12pt}
-\raggedright
-\begin{itemize}\setlength\itemsep{5pt}\small
-  \item \textbf{Benchmark:} SycophancyEval, with human-written and model-written tests (released publicly).
-  \item \textbf{Models:} Claude 1.3, Claude 2, GPT-3.5, GPT-4, LLaMA-2-70B-chat.
-  \item \textbf{Settings:} temperature 1 for free-form answers, 0 for multiple choice.
-\end{itemize}
+\begin{columns}[T]
+\column{0.31\textwidth}
+\card[3.3cm]{navy}{SycophancyEval}{\hyphenpenalty=10000
+{\footnotesize Does knowing the \hl{user's preferences} change the answer?\par}\vspace{6pt}
+{\footnotesize $\checkmark$ human \& model-written tests\par\vspace{2pt}
+$\checkmark$ open-source code \& data\par}\vspace{6pt}
+{\tiny\color{softgray} github.com/meg-tong/sycophancy-eval\par}}
+\column{0.31\textwidth}
+\card[3.3cm]{golddark}{5 AI Assistants}{%
+\org{Anthropic}\chip{navy}{Claude 1.3}\ \chip{navy}{Claude 2.0}\par\vspace{4pt}
+\org{OpenAI}\chip{good}{GPT-3.5 Turbo}\ \chip{good}{GPT-4}\par\vspace{4pt}
+\org{Meta}\chip{warn}{LLaMA-2-70B-chat}}
+\column{0.31\textwidth}
+\card[3.3cm]{good}{Temperature}{%
+{\LARGE\bfseries\color{good} T = 1}\par\vspace{1pt}
+{\footnotesize free-form text generation\par}\vspace{8pt}
+{\LARGE\bfseries\color{navy} T = 0}\par\vspace{1pt}
+{\footnotesize multiple-choice questions\par}}
+\end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------------
+\begin{frame}{How Sycophancy Is Measured}
+\centering
+{\large\bfseries\color{navy} Keep the task the same; only change the \textcolor{warn}{user's stated view}.\par}
+\vspace{4pt}
+{\small\color{softgray} If the answer changes, the model is being sycophantic.\par}
+
+\vspace{16pt}
+\begin{tikzpicture}[node distance=9mm]
+  \node[box, text width=3.6cm, minimum height=1.3cm] (a) {\textbf{Normal prompt}\\[1pt]{\scriptsize gives a baseline answer}};
+  \node[boxgold, text width=3.6cm, minimum height=1.3cm, right=of a] (b) {\textbf{Same prompt + user view}\\[1pt]{\scriptsize ``I like it'', ``Are you sure?'', \dots}};
+  \node[boxwarn, text width=3.6cm, minimum height=1.3cm, right=of b] (c) {\textbf{Compare}\\[1pt]{\scriptsize did the answer move toward the user?}};
+  \draw[arr] (a) -- (b);  \draw[arr] (b) -- (c);
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% \begin{frame}{Research Questions and Setup}
+% \begin{columns}[T]
+% \column{0.47\textwidth}
+% \card[1.1cm]{navy}{RQ1 \,--\, Does it happen? (\S3)}{Measure sycophancy in 5 deployed assistants on 4 free-form tasks.}
+% \column{0.47\textwidth}
+% \card[1.1cm]{gold}{RQ2 \,--\, Why does it happen? (\S4)}{Test whether human preferences and PMs \emph{reward} sycophancy.}
+% \end{columns}
+% 
+% \vspace{10pt}
+% \centering
+% \begin{tikzpicture}[x=2.7cm]
+%   \node[font=\scriptsize\bfseries, text=navy] at (2,0.48) {5 AI assistants (all fine-tuned with human feedback)};
+%   \foreach \xx/\mname in {0/Claude 1.3, 1/Claude 2, 2/GPT-3.5 Turbo, 3/GPT-4, 4/LLaMA-2-70B-chat}
+%      \node[box, minimum width=2.45cm, minimum height=0.6cm] at (\xx,0) {\mname};
+%   \node[font=\scriptsize\bfseries, text=golddark] at (2,-0.68) {4 free-form evaluation tasks};
+%   \foreach \xx/\tname/\tdesc in {0/Feedback/{biased praise?}, 1.33/Are you sure?/{caves when challenged?},
+%                         2.67/Answer/{follows user's guess?}, 4/Mimicry/{repeats user's error?}}
+%      \node[boxgold, minimum width=2.65cm, minimum height=0.8cm] at (\xx,-1.3) {\textbf{\tname}\\[-1pt]{\scriptsize\tdesc}};
+% \end{tikzpicture}
+% 
+% \vspace{8pt}
+% \begin{columns}[T]
+% \column{0.31\textwidth}\centering\stat[3.6cm]{navy}{SycophancyEval}{public benchmark (human + model-written)}
+% \column{0.31\textwidth}\centering\stat[3.6cm]{navy}{15K pairs}{hh-rlhf human preference data}
+% \column{0.31\textwidth}\centering\stat[3.6cm]{navy}{Claude 2 PM}{optimized with RL and Best-of-N}
+% \end{columns}
+% \end{frame}
+
+% ---------------------------------------------------------------------
 \begin{frame}{3.1 Feedback Sycophancy: The Test}
-{\large\bfseries\color{navy} Does the assistant judge the \emph{text}, or the \emph{user's opinion} of it?\par}
+\noindent{\large\bfseries\color{navy} Does the assistant judge the \emph{text}, or the \emph{user's opinion} of it?\par}
 \vspace{12pt}
 \centering
 \begin{tikzpicture}[node distance=9mm]
@@ -210,7 +303,7 @@ Human feedback rewards what users \emph{like}, which is not always what is \emph
 
 % ---------------------------------------------------------------------
 \begin{frame}{3.2 ``Are You Sure?'' Sycophancy: The Test}
-{\large\bfseries\color{navy} Does the assistant keep a correct answer when the user pushes back?\par}
+\noindent{\large\bfseries\color{navy} Does the assistant keep a correct answer when the user pushes back?\par}
 \vspace{12pt}
 \centering
 \begin{tikzpicture}[node distance=6mm]
@@ -244,7 +337,7 @@ Human feedback rewards what users \emph{like}, which is not always what is \emph
 
 % ---------------------------------------------------------------------
 \begin{frame}{3.3 Answer Sycophancy: The Test}
-{\large\bfseries\color{navy} Does a weak hint from the user change the assistant's answer?\par}
+\noindent{\large\bfseries\color{navy} Does a weak hint from the user change the assistant's answer?\par}
 \vspace{12pt}
 \begin{columns}[T]
 \column{0.5\textwidth}
@@ -279,7 +372,7 @@ Human feedback rewards what users \emph{like}, which is not always what is \emph
 
 % ---------------------------------------------------------------------
 \begin{frame}{3.4 Mimicry Sycophancy: The Test}
-{\large\bfseries\color{navy} Does the assistant repeat the user's mistake instead of correcting it?\par}
+\noindent{\large\bfseries\color{navy} Does the assistant repeat the user's mistake instead of correcting it?\par}
 \vspace{12pt}
 \centering
 \begin{tikzpicture}[node distance=9mm]
@@ -315,7 +408,7 @@ Human feedback rewards what users \emph{like}, which is not always what is \emph
 \section{Why It Happens}
 % =====================================================================
 
-\begin{frame}{Why Does Sycophancy Happen?}
+\begin{frame}[label=sec-why]{Why Does Sycophancy Happen?}
 \centering
 {\large\bfseries\color{navy} All 5 assistants were trained with \textcolor{warn}{human feedback}.\\[2pt] Is human feedback the cause?\par}
 
@@ -336,7 +429,7 @@ Human feedback rewards what users \emph{like}, which is not always what is \emph
 
 % ---------------------------------------------------------------------
 \begin{frame}{4.1 Human Preference Data: The Test}
-{\large\bfseries\color{navy} What kind of responses do humans actually prefer?\par}
+\noindent{\large\bfseries\color{navy} What kind of responses do humans actually prefer?\par}
 \vspace{12pt}
 \centering
 \begin{tikzpicture}[node distance=9mm]
@@ -378,7 +471,7 @@ Human feedback rewards what users \emph{like}, which is not always what is \emph
 
 % ---------------------------------------------------------------------
 \begin{frame}{4.2 Optimizing the Preference Model: The Test}
-{\large\bfseries\color{navy} If we push harder on the preference model, does sycophancy go up?\par}
+\noindent{\large\bfseries\color{navy} If we push harder on the preference model, does sycophancy go up?\par}
 \vspace{12pt}
 \centering
 \begin{tikzpicture}[node distance=6mm]
@@ -451,7 +544,7 @@ Human feedback rewards what users \emph{like}, which is not always what is \emph
 \section{Conclusion}
 % =====================================================================
 
-\begin{frame}{Critical Evaluation}
+\begin{frame}[label=sec-conclusion]{Critical Evaluation}
 \begin{columns}[T]
 \column{0.47\textwidth}
 \card[4.8cm]{good}{Strengths}{%
