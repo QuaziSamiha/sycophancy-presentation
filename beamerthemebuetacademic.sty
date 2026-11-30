@@ -49,6 +49,9 @@
   \nointerlineskip
   \begin{beamercolorbox}[wd=\paperwidth,ht=1.8em,dp=0.7em,leftskip=0.8cm,rightskip=0.6cm]{frametitle}%
     \usebeamerfont{frametitle}\insertframetitle
+    \ifx\insertframesubtitle\@empty\else
+      {\color{gold}\enspace\textbar\enspace\mdseries\insertframesubtitle}%
+    \fi
   \end{beamercolorbox}%
   \nointerlineskip
   \hbox{\color{gold}\rule{\paperwidth}{1.5pt}}%
@@ -110,7 +113,7 @@
   \par\vspace{3pt}\noindent
   \tikz\node[fill=goldlight, draw=gold, line width=0.6pt, rounded corners=2pt,
              inner sep=4pt, text width=\dimexpr\linewidth-10pt\relax, align=center]
-   {\small\textcolor{golddark}{\textbf{Takeaway:}}\ #1};\par}
+   {\small\hyphenpenalty=10000\exhyphenpenalty=10000\textcolor{golddark}{\textbf{Takeaway:}}\ #1};\par}
 
 \tikzset{
   box/.style    ={draw=navy, fill=navylight, rounded corners=3pt, line width=0.8pt,
