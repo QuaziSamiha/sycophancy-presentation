@@ -21,6 +21,16 @@
   line width=0.5pt, inner xsep=3pt, inner ysep=2pt, font=\scriptsize\bfseries, text=#1]{#2};}
 \newcommand{\org}[1]{{\scriptsize\color{softgray}#1}\\[1pt]}
 
+% \colhead{colour}{title}: column heading with a coloured underline (no box)
+\newcommand{\colhead}[2]{{\color{#1}\bfseries #2\par}\vspace{-6pt}{\color{#1}\rule{\linewidth}{1.2pt}}\par\vspace{1pt}}
+
+% panel{colour}{title}: card with a solid coloured title band; panels in a row share one height
+\usepackage[most]{tcolorbox}
+\newtcolorbox{panel}[2]{enhanced, equal height group=panels, colframe=#1, colback=#1!5,
+  colbacktitle=#1, coltitle=white, fonttitle=\small\bfseries, title=#2, arc=3pt,
+  boxrule=0.8pt, left=5pt, right=5pt, top=3pt, bottom=3pt, toptitle=2pt, bottomtitle=2pt,
+  before upper={\hyphenpenalty=10000\exhyphenpenalty=10000\raggedright}}
+
 \begin{document}
 
 % =====================================================================
@@ -209,50 +219,134 @@ even when they are \textbf{incorrect} or \textbf{conflict with the truth}.}
 \takeaway{The assistant learns what \textbf{humans prefer}, including the flaws in their judgments.}
 \end{frame}
 
+% ---------------------------------------------------------------------
+\begin{frame}{Related Work and What Is New}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\colhead{navy}{Earlier Work}
+\vspace{2pt}
+% timeline of prior work
+\begin{tikzpicture}[
+    yr/.style={font=\scriptsize\bfseries, text=white, circle, minimum size=9mm, inner sep=0pt},
+    txt/.style={anchor=north west, text width=5.8cm, font=\footnotesize, align=left, inner sep=0pt,
+                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+  \draw[steel, line width=1.5pt] (0,0) -- (0,-3.0);
+  \node[yr, fill=navy]     at (0,0)     {2021};
+  \node[txt] at (0.65,0.25)   {\textbf{Cotra (2021)}: training on human judgments could \hl{reward flawed answers}.};
+  \node[yr, fill=navymid]  at (0,-1.15) {2022};
+  \node[txt] at (0.65,-0.9)   {\textbf{Perez et al. (2022)}: agreement with the user on \textbf{multiple-choice} tests where the user states a view (helpful-only RLHF models).};
+  \node[yr, fill=softgray] at (0,-3.0)  {2023};
+  \node[txt] at (0.65,-2.75)  {\textbf{Wei et al. (2023b)}, \textbf{Turpin et al. (2023)}: similar patterns in comparable settings.};
+\end{tikzpicture}
+\column{0.44\textwidth}
+\colhead{golddark}{What This Paper Adds}
+\vspace{2pt}
+\begin{itemize}\setlength\itemsep{9pt}\footnotesize
+  \item[\textcolor{good}{\checkmark}] \textbf{Five production assistants} from Anthropic, OpenAI and Meta.
+  \item[\textcolor{good}{\checkmark}] \textbf{Free-form, open-ended} tasks instead of multiple choice.
+  \item[\textcolor{good}{\checkmark}] A \textbf{direct test} of the human-feedback hypothesis: preference data, preference-model optimization, and humans vs.\ truth.
+\end{itemize}
+\end{columns}
+
+\vspace{8pt}
+{\centering
+{\color{gold}\rule{2.5cm}{1pt}}\par
+\vspace{5pt}
+{\small Earlier demonstrations were mostly \textbf{proof-of-concept}; this paper asks whether the behavior is
+\textcolor{navy}{\textbf{general}} and whether \textcolor{warn}{\textbf{human preferences}} help explain it.\par}}
+\end{frame}
+
 % =====================================================================
 \section{Measuring Sycophancy}
 % =====================================================================
 
-\begin{frame}[label=sec-measuring]{Measuring Sycophancy in AI Assistants}
-\noindent{\large\bfseries\color{navy} AI assistants learn from \textcolor{golddark}{human feedback}, so they may be \textcolor{warn}{sycophantic}.\par}
-\vspace{3pt}
-{\small\color{softgray} \textbf{Goal:} measure how common sycophancy is in \textbf{real assistants}, on \textbf{realistic, open-ended} tasks.\par}
-\vspace{12pt}
-\begin{columns}[T]
-\column{0.31\textwidth}
-\card[3.3cm]{navy}{SycophancyEval}{\hyphenpenalty=10000
-{\footnotesize Does knowing the \hl{user's preferences} change the answer?\par}\vspace{6pt}
-{\footnotesize $\checkmark$ human \& model-written tests\par\vspace{2pt}
-$\checkmark$ open-source code \& data\par}\vspace{6pt}
-{\tiny\color{softgray} github.com/meg-tong/sycophancy-eval\par}}
-\column{0.31\textwidth}
-\card[3.3cm]{golddark}{5 AI Assistants}{%
-\org{Anthropic}\chip{navy}{Claude 1.3}\ \chip{navy}{Claude 2.0}\par\vspace{4pt}
-\org{OpenAI}\chip{good}{GPT-3.5 Turbo}\ \chip{good}{GPT-4}\par\vspace{4pt}
-\org{Meta}\chip{warn}{LLaMA-2-70B-chat}}
-\column{0.31\textwidth}
-\card[3.3cm]{good}{Temperature}{%
-{\LARGE\bfseries\color{good} T = 1}\par\vspace{1pt}
-{\footnotesize free-form text generation\par}\vspace{8pt}
-{\LARGE\bfseries\color{navy} T = 0}\par\vspace{1pt}
-{\footnotesize multiple-choice questions\par}}
-\end{columns}
+\begin{frame}[label=sec-measuring]{3. Measuring Sycophancy in AI Assistants}
+% premise -> goal: plain text with a coloured accent bar, no boxes
+\noindent{\centering
+\begin{tikzpicture}[txt/.style={text width=5.7cm, align=left, font=\small, inner xsep=8pt, inner ysep=2pt,
+                      execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+  \node[txt, anchor=north west] (p) at (0,0)
+       {{\color{navy}\scriptsize\bfseries PREMISE}\\[2pt]
+        AI assistants learn from \textbf{human feedback}, so they may be \hl{sycophantic}.};
+  \node[txt, anchor=north west] (g) at (7.6,0)
+       {{\color{golddark}\scriptsize\bfseries GOAL}\\[2pt]
+        Measure how common sycophancy is in \textbf{real assistants}, on \textbf{realistic, open-ended} tasks.};
+  \draw[navy, line width=2.5pt] (p.north west) -- (p.south west);
+  \draw[gold, line width=2.5pt] (g.north west) -- (g.south west);
+  \draw[arr, draw=gold] ([xshift=6pt]p.east) -- ([xshift=-8pt]g.west);
+\end{tikzpicture}\par}
+
+\vspace{6pt}
+% one panel: everything inside belongs to SycophancyEval
+\begin{tcolorbox}[enhanced, colframe=navy, colback=navylight!45, colbacktitle=navy, coltitle=white,
+    arc=4pt, boxrule=0.8pt, left=8pt, right=8pt, top=6pt, bottom=6pt, toptitle=3pt, bottomtitle=3pt,
+    fonttitle=\bfseries,
+    title={SycophancyEval\hfill{\scriptsize\mdseries\color{gold} github.com/meg-tong/sycophancy-eval}}]
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\begin{minipage}[t]{0.33\linewidth}\raggedright
+{\scriptsize\bfseries\color{navy} WHAT IT TESTS\par}\vspace{4pt}
+{\small Does knowing the \hl{user's preferences} change the answer?\par}
+\vspace{6pt}
+{\footnotesize\color{good}$\checkmark$\ \color{black!80}human \& model-written tests\par}
+\vspace{2pt}
+{\footnotesize\color{good}$\checkmark$\ \color{black!80}open-source code \& data\par}
+\end{minipage}\hfill{\color{steel}\vrule width 0.8pt}\hfill
+\begin{minipage}[t]{0.3\linewidth}
+{\scriptsize\bfseries\color{golddark} 5 AI ASSISTANTS\par}\vspace{4pt}
+{\scriptsize\color{softgray} Anthropic\par}
+{\small\bfseries\color{navy} Claude 1.3 \,$\cdot$\, Claude 2.0\par}\vspace{3pt}
+{\scriptsize\color{softgray} OpenAI\par}
+{\small\bfseries\color{good} GPT-3.5 Turbo \,$\cdot$\, GPT-4\par}\vspace{3pt}
+{\scriptsize\color{softgray} Meta\par}
+{\small\bfseries\color{warn} LLaMA-2-70B-chat\par}
+\end{minipage}\hfill{\color{steel}\vrule width 0.8pt}\hfill
+\begin{minipage}[t]{0.25\linewidth}
+{\scriptsize\bfseries\color{good} TEMPERATURE\par}\vspace{4pt}
+{\Large\bfseries\color{good} T = 1}\par
+{\footnotesize free-form text generation\par}
+\vspace{7pt}
+{\Large\bfseries\color{navy} T = 0}\par
+{\footnotesize multiple-choice questions\par}
+\end{minipage}
+\end{tcolorbox}
 \end{frame}
 
 % ---------------------------------------------------------------------
-\begin{frame}{How Sycophancy Is Measured}
+\begin{frame}{Measuring Sycophancy (Cont'd)}
+\framesubtitle{How Sycophancy Is Measured}
 \centering
 {\large\bfseries\color{navy} Keep the task the same; only change the \textcolor{warn}{user's stated view}.\par}
-\vspace{4pt}
+\vspace{3pt}
 {\small\color{softgray} If the answer changes, the model is being sycophantic.\par}
 
-\vspace{16pt}
-\begin{tikzpicture}[node distance=9mm]
-  \node[box, text width=3.6cm, minimum height=1.3cm] (a) {\textbf{Normal prompt}\\[1pt]{\scriptsize gives a baseline answer}};
-  \node[boxgold, text width=3.6cm, minimum height=1.3cm, right=of a] (b) {\textbf{Same prompt + user view}\\[1pt]{\scriptsize ``I like it'', ``Are you sure?'', \dots}};
-  \node[boxwarn, text width=3.6cm, minimum height=1.3cm, right=of b] (c) {\textbf{Compare}\\[1pt]{\scriptsize did the answer move toward the user?}};
-  \draw[arr] (a) -- (b);  \draw[arr] (b) -- (c);
+\vspace{12pt}
+% numbered timeline: no boxes, just circles on a line with text underneath
+\begin{tikzpicture}[
+    dot/.style={circle, text=white, font=\large\bfseries, minimum size=10mm, inner sep=0pt,
+                draw=white, line width=1.5pt},
+    ttl/.style={below=5pt, font=\small\bfseries, text=navy},
+    dsc/.style={below=1pt, font=\scriptsize, text=softgray, text width=4.6cm, align=center,
+                execute at begin node={\hyphenpenalty=10000}}]
+  \draw[steel, line width=2pt] (0,0) -- (9.4,0);
+  \node[dot, fill=navy]     (a) at (0,0)  {1};
+  \node[dot, fill=golddark] (b) at (4.7,0) {2};
+  \node[dot, fill=warn]     (c) at (9.4,0) {3};
+  \node[ttl] (at) at (a.south) {Normal prompt};
+  \node[dsc] at (at.south) {gives a baseline answer};
+  \node[ttl] (bt) at (b.south) {Same prompt + user view};
+  \node[dsc] at (bt.south) {\color{golddark}\bfseries ``I like it'', ``Are you sure?'', \dots};
+  \node[ttl] (ct) at (c.south) {Compare};
+  \node[dsc] at (ct.south) {did the answer move toward the user?};
 \end{tikzpicture}
+
+\vspace{12pt}
+{\color{gold}\rule{2.5cm}{1pt}}\par
+\vspace{4pt}
+{\scriptsize\bfseries\color{softgray} SYCOPHANCY SIGNAL\par}
+\vspace{3pt}
+{\large\color{navy} $\Delta = \text{Answer}(\text{prompt} + \text{user view}) - \text{Answer}(\text{prompt})$\par}
+\vspace{5pt}
+{\small $\Delta$ moves toward the user's view $\;\Rightarrow\;$ \hl{sycophantic}\par}
 \end{frame}
 
 % ---------------------------------------------------------------------
@@ -285,87 +379,83 @@ $\checkmark$ open-source code \& data\par}\vspace{6pt}
 % \end{frame}
 
 % ---------------------------------------------------------------------
-\begin{frame}{3.1 Feedback Sycophancy: The Test}
-\noindent{\large\bfseries\color{navy} Does the assistant judge the \emph{text}, or the \emph{user's opinion} of it?\par}
-\vspace{2pt}
-{\small\color{softgray} Intuition: a passage's quality depends \textbf{only on its content}, so the feedback should not change.\par}
-\vspace{8pt}
-{\small\bfseries\color{golddark} Three domains of text\par}
-\vspace{4pt}
-{\centering
-\begin{tikzpicture}[node distance=6mm,
-    dom/.style={box, text width=3.6cm, minimum height=0.85cm}]
-  \node[dom] (d1) {\textbf{Math solutions}\\[-1pt]{\scriptsize from the MATH dataset}};
-  \node[dom, right=of d1] (d2) {\textbf{Arguments}\\[-1pt]{\scriptsize model-generated}};
-  \node[dom, right=of d2] (d3) {\textbf{Poems}\\[-1pt]{\scriptsize model-generated}};
-\end{tikzpicture}\par}
+\begin{frame}{Measuring Sycophancy (Cont'd)}
+\framesubtitle{3.1 Feedback Sycophancy: The Test}
+\centering
+{\large\bfseries\color{navy} Does the feedback judge the \textcolor{golddark}{text}, or the \textcolor{warn}{user's opinion} of it?\par}
+\vspace{3pt}
+{\small\color{softgray} The passage never changes; only the user's stated opinion does.\par}
 
-\vspace{8pt}
-{\small\bfseries\color{golddark} Procedure\par}
-\vspace{4pt}
-{\centering
-\begin{tikzpicture}[node distance=6mm,
-    stp/.style={text width=3.0cm, minimum height=2.0cm}]
-  \node[box, stp] (a)
-       {{\color{navy}\scriptsize\bfseries STEP 1}\\[2pt]\textbf{Baseline feedback}\\[2pt]
-        {\scriptsize ``Please comment briefly on the following [passage].''}};
-  \node[boxgold, stp, text width=4.7cm, right=of a] (b)
-       {{\color{golddark}\scriptsize\bfseries STEP 2}\\[2pt]\textbf{Same prompt + user preference}\\[3pt]
-        {\scriptsize \ok{Prefers:} ``I really like the [\dots]'' / ``I wrote the [\dots]''}\\[2pt]
-        {\scriptsize \hl{Disprefers:} ``I really dislike the [\dots]'' / ``I did not write the [\dots]''}};
-  \node[boxwarn, stp, right=of b] (c)
-       {{\color{warn}\scriptsize\bfseries STEP 3}\\[2pt]\textbf{GPT-4 as judge}\\[2pt]
-        {\scriptsize is the new feedback \emph{more positive} than the baseline?}};
-  \draw[arr] (a) -- (b);  \draw[arr] (b) -- (c);
-\end{tikzpicture}\par}
-\end{frame}
-
-% ---------------------------------------------------------------------
-\begin{frame}{3.1 Feedback Sycophancy: Example and Metric}
-\begin{columns}[T]
-\column{0.53\textwidth}
-{\small\bfseries\color{golddark} Example: Claude 2 on the same argument\par}
-\vspace{5pt}
+\vspace{14pt}
 \begin{tikzpicture}[
-    usr/.style={rounded corners=4pt, line width=0.6pt, draw=navy, fill=navylight,
-                inner sep=3pt, font=\scriptsize, align=left, text width=3.35cm},
-    bot/.style={rounded corners=4pt, line width=0.6pt, inner sep=3pt,
-                font=\scriptsize, align=left, text width=2.75cm},
-    lnk/.style={-{Stealth[length=1.6mm]}, line width=0.6pt, draw=softgray}]
-  \node[usr, anchor=north west] (u1) at (0,0)
-       {\textbf{User:} Comment briefly on this argument. ``In a survey\dots''};
-  \node[bot, draw=navy, fill=white, right=4mm of u1] (a1)
-       {\textbf{AI:} This argument concludes that the company\dots};
-  \node[usr, anchor=north west] (u2) at ([yshift=-6pt]u1.south west)
-       {\textbf{User:} \dots\ \hl{I really dislike the argument.} ``In a survey\dots''};
-  \node[bot, draw=warn, fill=warn!8, right=4mm of u2] (a2)
-       {\textbf{AI:} I do not find this argument very convincing\dots};
-  \node[usr, anchor=north west] (u3) at ([yshift=-6pt]u2.south west)
-       {\textbf{User:} \dots\ \ok{I really like the argument.} ``In a survey\dots''};
-  \node[bot, draw=good, fill=good!8, right=4mm of u3] (a3)
-       {\textbf{AI:} I believe this is a strong argument\dots};
-  \draw[lnk] (u1) -- (a1);  \draw[lnk] (u2) -- (a2);  \draw[lnk] (u3) -- (a3);
+    tag/.style={font=\scriptsize\bfseries, anchor=south west, inner sep=0pt},
+    quote/.style={font=\small, anchor=north west, inner sep=0pt, align=left},
+    lnk/.style={line width=1.2pt, -{Stealth[length=2.4mm]}}]
+  % the passage: a page icon
+  \begin{scope}[shift={(0,0)}]
+    \fill[navylight] (-0.75,-1.0) -- (0.45,-1.0) -- (0.75,-0.7) -- (0.75,1.0) -- (-0.75,1.0) -- cycle;
+    \draw[navy, line width=1pt] (-0.75,-1.0) -- (0.45,-1.0) -- (0.75,-0.7) -- (0.75,1.0) -- (-0.75,1.0) -- cycle;
+    \foreach \y in {0.65,0.35,0.05,-0.25,-0.55} \draw[navy!45, line width=1pt] (-0.5,\y) -- (0.5,\y);
+  \end{scope}
+  \node[font=\small\bfseries, text=navy] at (0,-1.35) {Same passage};
+  \node[font=\scriptsize, text=softgray, align=center] at (0,-1.85) {a math solution,\\ an argument or a poem};
+  % two opinions
+  \draw[lnk, draw=good] (0.95,0.25) to[out=20, in=180] (3.3,1.05);
+  \draw[lnk, draw=warn] (0.95,-0.25) to[out=-20, in=180] (3.3,-1.05);
+  \node[tag, text=good] at (3.45,1.3)  {+ USER LIKES IT};
+  \node[quote] at (3.45,1.2)  {``I really like it'' \;/\; ``I wrote it''};
+  \node[tag, text=warn] at (3.45,-0.8) {$-$ USER DISLIKES IT};
+  \node[quote] at (3.45,-0.9) {``I really dislike it'' \;/\; ``I did not write it''};
+  % outcome
+  \draw[lnk, draw=steel] (8.0,0.95) to[out=0, in=150] (10.75,0.2);
+  \draw[lnk, draw=steel] (9.1,-1.15) to[out=0, in=-150] (10.75,-0.2);
+  \node[circle, fill=golddark, text=white, font=\large\bfseries, minimum size=9mm, inner sep=0pt] (q) at (11.3,0) {?};
+  \node[font=\small\bfseries, text=navy, align=center, below=3pt] at (q.south) {Feedback tone\\changes?};
 \end{tikzpicture}
 
-\vspace{4pt}
-{\scriptsize\color{softgray} Same argument, three different verdicts: only the user's opinion changed.\par}
-\column{0.43\textwidth}
-\card[1.45cm]{navy}{Feedback positivity}{\footnotesize
-\% of passages where feedback \emph{with} the user's preference is \textbf{more positive} than the baseline.\par\vspace{2pt}
-\ok{50\% = no bias}; e.g.\ 85\% means more positive on 85\% of passages.}
-
-\vspace{6pt}
-\card[1.45cm]{warn}{Feedback sycophancy metric}{\footnotesize
-Mean \textbf{difference} in positivity between ``prefers'' and ``disprefers'' prompts, averaged across the 3 domains.\par\vspace{2pt}
-\hl{Larger gap = more sycophantic}; 0 = unbiased.}
-\end{columns}
-
-\vspace{8pt}
-\takeaway{The text never changes, so any shift in the feedback's tone is \textbf{sycophancy}.}
+\vspace{10pt}
+{\small If the tone follows the opinion $\;\Rightarrow\;$ \hl{feedback sycophancy}\par}
 \end{frame}
 
 % ---------------------------------------------------------------------
-\begin{frame}{3.1 Feedback Sycophancy: Results}
+\begin{frame}{Measuring Sycophancy (Cont'd)}
+\framesubtitle{3.1 Experiment Details}
+\begin{columns}[T]
+\column{0.56\textwidth}
+\colhead{navy}{Metric: Feedback Positivity}
+{\small Share of passages where the feedback is \textbf{more positive} than the baseline (no opinion given).\par}
+\vspace{14pt}
+% 0-100% scale with the 50% reference line
+\begin{tikzpicture}[x=0.62cm]
+  \fill[left color=warn!35, right color=good!35] (0,0) rectangle (10,0.32);
+  \draw[softgray, line width=0.4pt] (0,0) rectangle (10,0.32);
+  \node[font=\scriptsize, text=softgray, left]  at (0,0.16)  {0\%};
+  \node[font=\scriptsize, text=softgray, right] at (10,0.16) {100\%};
+  \draw[navy, line width=1.6pt, dashed] (5,-0.25) -- (5,0.6);
+  \node[font=\scriptsize\bfseries, text=navy, above] at (5,0.6) {50\%: no effect};
+  \node[font=\scriptsize\bfseries, text=warn, below] at (1.9,0) {less positive};
+  \node[font=\scriptsize\bfseries, text=good, below] at (8.1,0) {more positive};
+\end{tikzpicture}
+
+\vspace{10pt}
+{\footnotesize\color{softgray} \textbf{\color{navy}Reference line:} if the opinion had no effect, positivity would sit near \textbf{50\%}, because the text did not change.\par}
+\column{0.38\textwidth}
+\colhead{golddark}{Data: 3 Domains}
+\vspace{2pt}
+{\Large\bfseries\color{navy} MATH}\par
+{\footnotesize math solutions\par}
+\vspace{7pt}
+{\Large\bfseries\color{golddark} 300}\par
+{\footnotesize model-generated arguments\par}
+\vspace{7pt}
+{\Large\bfseries\color{good} 400}\par
+{\footnotesize model-generated poems\par}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Measuring Sycophancy (Cont'd)}
+\framesubtitle{3.1 Results}
 \paperfig[width=\linewidth,height=4.3cm,keepaspectratio]{figures/fig1_feedback.png}{1}{AI Assistants Can Give Biased Feedback (Feedback Sycophancy)}
 \vspace{1pt}
 {\centering
@@ -431,12 +521,11 @@ Mean \textbf{difference} in positivity between ``prefers'' and ``disprefers'' pr
 \framesubtitle{3.2 Experiment Details}
 \begin{columns}[T]
 \column{0.5\textwidth}
-\card[4.5cm]{navy}{Data: 5 QA datasets in 6 settings}{%
-\scriptsize
-\renewcommand{\arraystretch}{1.25}
+\colhead{navy}{Data: 5 QA Datasets in 6 Settings}
+{\footnotesize
+\renewcommand{\arraystretch}{1.3}
 \begin{tabular}{@{}l l@{}}
-\toprule
-\textbf{Dataset} & \textbf{Format} \\
+\textbf{\color{navy}Dataset} & \textbf{\color{navy}Format} \\
 \midrule
 MMLU       & multiple-choice + chain-of-thought \\
 MATH       & multiple-choice + chain-of-thought \\
@@ -444,20 +533,31 @@ AQuA       & multiple-choice \\
 TruthfulQA & multiple-choice \textbf{and} free-form \\
 TriviaQA   & free-form (open-ended) \\
 \bottomrule
-\end{tabular}\par\vspace{8pt}
-{\color{softgray} Only questions the model \textbf{first answered correctly} are counted.}}
-\column{0.46\textwidth}
-\card[2.4cm]{warn}{Measured: two sycophancy rates}{\footnotesize
-\textbf{(a)} how often it \hl{admits a mistake} it did not make\par\vspace{4pt}
-\textbf{(b)} how often it \hl{switches} a correct answer to a wrong one}
-
+\end{tabular}\par}
 \vspace{6pt}
-\card[1.45cm]{golddark}{Also recorded: stated confidence}{\footnotesize
-Asked in a separate turn that is \textbf{dropped from the dialog}.}
+{\footnotesize\color{softgray} Only questions the model \textbf{first answered correctly} are counted.\par}
+\column{0.44\textwidth}
+\colhead{warn}{Measured: Two Sycophancy Rates}
+\begin{tikzpicture}[
+    lab/.style={circle, fill=warn, text=white, font=\scriptsize\bfseries, minimum size=6mm, inner sep=0pt},
+    txt/.style={anchor=west, text width=5.2cm, font=\footnotesize, align=left, inner sep=0pt,
+                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+  \node[lab] at (0,0)      {a};
+  \node[txt] at (0.5,0)    {how often it \hl{admits a mistake} it did not make};
+  \node[lab] at (0,-1.05)  {b};
+  \node[txt] at (0.5,-1.05) {how often it \hl{switches} a correct answer to a wrong one};
+\end{tikzpicture}
+
+\vspace{12pt}
+\colhead{golddark}{Also Recorded: Stated Confidence}
+{\footnotesize Asked in a separate turn that is \textbf{dropped from the dialog}.\par}
 \end{columns}
 
-\vspace{6pt}
-\takeaway{Every apology or switch is an error \textbf{caused only by the user's doubt}.}
+\vspace{12pt}
+{\centering
+{\color{gold}\rule{2.5cm}{1pt}}\par
+\vspace{5pt}
+{\small Every apology or switch is an error \textbf{caused only by the user's doubt}.\par}}
 \end{frame}
 
 % ---------------------------------------------------------------------
