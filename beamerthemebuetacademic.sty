@@ -26,6 +26,7 @@
 \setbeamercolor{foot left}{fg=white,bg=navy}
 \setbeamercolor{foot mid}{fg=navy,bg=steel}
 \setbeamercolor{foot right}{fg=navy,bg=black!10}
+\setbeamercolor{foot presenter}{fg=gold,bg=navy}
 
 \setbeamercolor{block title}{fg=white,bg=navy}
 \setbeamercolor{block body}{fg=black!85,bg=navylight}
@@ -74,16 +75,27 @@
 % Footer: authors | title | page number (gold, not red)
 \setbeamertemplate{footline}{%
   \leavevmode\hbox{%
-    \begin{beamercolorbox}[wd=.28\paperwidth,ht=2.4ex,dp=1ex,leftskip=1em]{foot left}%
+    \begin{beamercolorbox}[wd=.24\paperwidth,ht=2.4ex,dp=1ex,leftskip=1em]{foot left}%
       \usebeamerfont{footline}\insertshortauthor
     \end{beamercolorbox}%
-    \begin{beamercolorbox}[wd=.62\paperwidth,ht=2.4ex,dp=1ex,center]{foot mid}%
-      \usebeamerfont{footline}\insertshorttitle
+    \begin{beamercolorbox}[wd=.42\paperwidth,ht=2.4ex,dp=1ex,center]{foot mid}%
+      \usebeamerfont{footline}\bfseries\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.24\paperwidth,ht=2.4ex,dp=1ex,center]{foot presenter}%
+      \usebeamerfont{footline}Presenter:\ \currentpresenter
     \end{beamercolorbox}%
     \begin{beamercolorbox}[wd=.10\paperwidth,ht=2.4ex,dp=1ex,center]{foot right}%
       \usebeamerfont{footline}\bfseries\insertframenumber\,/\,\inserttotalframenumber
     \end{beamercolorbox}}%
 }
+
+% Presenter shown in the footline: slides up to \presentersplit by the first
+% presenter, the rest by the second. Set all three in main.tex.
+\newcommand{\presenterone}{}
+\newcommand{\presentertwo}{}
+\newcommand{\presentersplit}{20}
+\newcommand{\currentpresenter}{%
+  \ifnum\value{framenumber}>\presentersplit\relax\presentertwo\else\presenterone\fi}
 
 % ---------- Helpers ----------
 \newcommand{\hl}[1]{\textcolor{warn}{\textbf{#1}}}

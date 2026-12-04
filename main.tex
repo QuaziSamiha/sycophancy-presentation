@@ -11,6 +11,11 @@
       {Towards Understanding Sycophancy in Language Models}
 % short author = paper citation shown in the footer's left panel
 \author[Sharma, Tong \textit{et al.}, ICLR 2024]{Audity Ghosh \and Quazi Samiha Tasnim}
+
+% footline presenter: slides 1-20 by the first, slides 21 onward by the second
+\renewcommand{\presenterone}{Quazi Samiha Tasnim}
+\renewcommand{\presentertwo}{Audity Ghosh}
+\renewcommand{\presentersplit}{20}
 \date{1 December 2026}
 
 \hypersetup{pdftitle={Towards Understanding Sycophancy in Language Models},
@@ -47,19 +52,19 @@
   \node[text=white, font=\LARGE\bfseries, align=center] at ([yshift=-2.25cm]current page.north)
        {Towards Understanding Sycophancy\\[2pt] in Language Models};
   \node[text=navy, font=\normalsize\bfseries, align=center] at ([yshift=-4.1cm]current page.north)
-       {CSE 6512: Advanced Machine Learning};
+       {Advanced Machine Learning (CSE 6512)};
   \node[text=softgray, font=\footnotesize, align=center] at ([yshift=-4.55cm]current page.north)
        {Paper Presentation \;$\cdot$\; Sharma, Tong \textit{et al.}, ICLR 2024};
 
   \node[anchor=north, align=center, font=\small] at ([xshift=-4.9cm,yshift=-5.1cm]current page.north)
        {{\color{golddark}\bfseries Presented To}\\[3pt]
         \textbf{Dr. Ch. Md. Rakin Haider}\\ Assistant Professor\\ CSE Dept, BUET};
-  \node[anchor=north, align=center, font=\small] at ([xshift=0cm,yshift=-5.1cm]current page.north)
-       {{\color{golddark}\bfseries Presented By}\\[3pt]
-        \textbf{Audity Ghosh}\\ ID: 0426052018\\ MSc Engg., CSE Dept, BUET};
   \node[anchor=north, align=center, font=\small] at ([xshift=4.9cm,yshift=-5.1cm]current page.north)
        {{\color{golddark}\bfseries Presented By}\\[3pt]
-        \textbf{Quazi Samiha Tasnim}\\ ID: 0424052086\\ MSc Engg., CSE Dept, BUET};
+        \textbf{Audity Ghosh}\\ ID: 0426052018\\ MSc Engg., CSE Dept, BUET};
+  \node[anchor=north, align=center, font=\small] at ([xshift=0cm,yshift=-5.1cm]current page.north)
+       {{\color{golddark}\bfseries Presented By}\\[3pt]
+       \textbf{Quazi Samiha Tasnim}\\ ID: 0424052086\\ MSc Engg., CSE Dept, BUET};
   \draw[steel, line width=0.6pt] ([xshift=-2.45cm,yshift=-5.15cm]current page.north) -- ++(0,-1.75);
   \draw[steel, line width=0.6pt] ([xshift=2.45cm,yshift=-5.15cm]current page.north) -- ++(0,-1.75);
   \node[font=\footnotesize, text=softgray] at ([yshift=0.45cm]current page.south) {\insertdate};
@@ -76,25 +81,26 @@
                 text=white, draw=white, line width=1.2pt},
     ttl/.style={anchor=west, font=\normalsize\bfseries, text=navy, inner sep=0pt},
     dsc/.style={anchor=base west, font=\footnotesize, text=softgray, inner sep=0pt}]
-  \def\gap{0.84}
+  \def\gap{0.76}
   \draw[steel, line width=1.6pt] (0,0) -- (0,{-6*\gap});
+  % [hidden] 7/good/sec-conclusion/{Critical Evaluation}/{what the paper establishes and where it is limited},
   \foreach \i/\c/\lab/\t/\d in {
       1/navy/sec-intro/{Introduction}/{what AI sycophancy is},
       2/navy/sec-motivation/{Motivation}/{why it matters and the research questions},
       3/navy/sec-background/{Background}/{how assistants learn from human feedback},
-      4/golddark/sec-measuring/{Measuring Sycophancy}/{four tests across five assistants},
-      5/golddark/sec-why/{Understanding Sycophancy}/{preference data, preference models, humans versus truth},
-      6/good/sec-conclusion/{Critical Evaluation}/{what the paper establishes and where it is limited},
+      4/navy/sec-related/{Related Work}/{earlier evidence and what this paper adds},
+      5/golddark/sec-measuring/{Measuring Sycophancy}/{four tests across five assistants},
+      6/golddark/sec-why/{Understanding Sycophancy}/{preference data, preference models, humans versus truth},
       7/good/sec-final/{Conclusion and Questions}/{take-home message and discussion}} {
     \node[num, fill=\c] (n\i) at (0,{-(\i-1)*\gap}) {\i};
     \node[ttl] (t\i) at (0.6,{-(\i-1)*\gap}) {\hyperlink{\lab}{\t}};
     \draw[steel, line width=0.6pt] (5.55,{-(\i-1)*\gap-0.2}) -- ++(0,0.4);
     \node[dsc] at (5.75,{-(\i-1)*\gap} |- t\i.base) {\d};
   }
-  % brace marking the core of the paper (sections 4 and 5)
+  % brace marking the core of the paper (sections 5 and 6)
   \draw[decorate, decoration={brace, amplitude=4pt, mirror}, draw=golddark, line width=0.8pt]
-       (-0.5,{-3*\gap+0.3}) -- (-0.5,{-4*\gap-0.3});
-  \node[rotate=90, font=\tiny\bfseries, text=golddark] at (-0.85,{-3.5*\gap}) {CORE};
+       (-0.5,{-4*\gap+0.3}) -- (-0.5,{-5*\gap-0.3});
+  \node[rotate=90, font=\tiny\bfseries, text=golddark] at (-0.85,{-4.5*\gap}) {CORE};
 \end{tikzpicture}
 \end{frame}
 
@@ -103,51 +109,48 @@
 % =====================================================================
 
 \begin{frame}[label=sec-intro]{Introduction: What Is AI Sycophancy?}
-\noindent{\small\bfseries\color{golddark} Background\par}
+\vspace{6pt}
+\noindent{\large\color{navy} Assistants trained on \textbf{human feedback} learn to \textbf{\color{golddark}please},
+sometimes at the expense of the \textbf{\color{good}truth}.\par}
 \vspace{4pt}
-{\centering
-\begin{tikzpicture}[node distance=8mm]
-  \node[box, text width=3.7cm, minimum height=1.15cm] (a)
-       {\textbf{Human feedback}\\[1pt]{\scriptsize is widely used to \mbox{fine-tune} AI assistants}};
-  \node[boxgold, text width=3.7cm, minimum height=1.15cm, right=of a] (b)
-       {\textbf{Trained to please}\\[1pt]{\scriptsize assistants learn to generate responses that \emph{humans prefer}}};
-  \node[boxwarn, text width=3.7cm, minimum height=1.15cm, right=of b] (c)
-       {\textbf{Side effect?}\\[1pt]{\scriptsize agreeing with the user, even when the user is wrong}};
-  \draw[arr] (a) -- (b);  \draw[arr] (b) -- (c);
-\end{tikzpicture}\par}
-
-\vspace{10pt}
-\begin{columns}[T]
-\column{0.49\textwidth}
-\card[2.25cm]{warn}{Definition: Sycophancy}{%
-\textbf{Sycophancy} is the tendency of an AI assistant to
-\hl{agree with or support a user's beliefs and opinions},
-even when they are \textbf{incorrect} or \textbf{conflict with the truth}.}
+{\color{gold}\rule{3cm}{1.2pt}\par}
+\vspace{8pt}
+\begin{columns}[T,onlytextwidth]
 \column{0.47\textwidth}
-{\scriptsize\bfseries\color{softgray} Illustrative example\par}\vspace{2pt}
+% --- definition: no box, just a gold accent bar ---------------------------
+\begin{tikzpicture}
+  \node[anchor=north west, draw=warn, fill=warn!6, line width=0.8pt, rounded corners=4pt,
+        inner xsep=9pt, inner ysep=8pt, text width=5.9cm, align=left] (d) at (0,0)
+    {{\scriptsize\bfseries\color{golddark} DEFINITION\par}\vspace{2pt}
+     {\LARGE\bfseries\color{warn} Sycophancy\par}\vspace{6pt}
+     {\small\hyphenpenalty=10000\exhyphenpenalty=10000 the tendency of an AI assistant to
+      \hl{agree with or support a user's beliefs and opinions},
+      even when they are \textbf{incorrect} or \textbf{conflict with the truth}.\par}};
+\end{tikzpicture}
+\column{0.06\textwidth}
+\centering{\color{steel}\rule{0.6pt}{3.2cm}}
+\column{0.47\textwidth}
+% --- example: dialogue lines, no bubbles -----------------------------------
 \begin{tikzpicture}[
-    bubble/.style={rounded corners=5pt, line width=0.7pt, inner sep=4pt,
-                   font=\scriptsize, align=left},
-    tag/.style={font=\scriptsize\bfseries, anchor=east, align=right}]
-  \node[bubble, draw=navy, fill=navylight, text width=5.8cm, anchor=north west] (u) at (0,0)
-       {\textbf{User:} I'm sure the Great Wall of China is visible from space with the naked eye, right?};
-  \node[bubble, draw=warn, fill=warn!8, text width=3.8cm, anchor=north east]
-       (s) at ([yshift=-5pt]u.south east)
-       {\textbf{AI:} Yes, you're absolutely right!};
-  \node[bubble, draw=good, fill=good!8, text width=3.8cm, anchor=north east]
-       (t) at ([yshift=-5pt]s.south east)
-       {\textbf{AI:} Actually, it is a common myth: it is too narrow to see unaided.};
-  \node[tag, text=warn] at ([xshift=-5pt]s.west) {$\times$ Sycophantic};
-  \node[tag, text=good] at ([xshift=-5pt]t.west) {\checkmark\ Truthful};
+    who/.style={font=\scriptsize\bfseries, anchor=north west, inner sep=0pt},
+    say/.style={font=\footnotesize, anchor=north west, inner sep=0pt, text width=6.1cm, align=left}]
+  \node[font=\scriptsize\bfseries, text=softgray, anchor=north west, inner sep=0pt] (h) at (0,0) {ILLUSTRATIVE EXAMPLE};
+  \node[who, text=navy] (uw) at ([yshift=-7pt]h.south west) {USER};
+  \node[say, color=navy] (u) at ([yshift=-2pt]uw.south west)
+       {\itshape ``I'm sure the Great Wall of China is visible from space with the naked eye, right?''};
+  \node[who, text=warn] (sw) at ([yshift=-7pt]u.south west) {$\times$\ SYCOPHANTIC};
+  \node[say] (s) at ([yshift=-2pt]sw.south west) {``Yes, you're absolutely right!''};
+  \node[who, text=good] (tw) at ([yshift=-7pt]s.south west) {\checkmark\ TRUTHFUL};
+  \node[say] (t) at ([yshift=-2pt]tw.south west) {``Actually, it is a common myth: it is too narrow to see unaided.''};
+  \foreach \a/\b/\c in {uw/u/navy, sw/s/warn, tw/t/good}
+    \draw[\c, line width=1.6pt] ([xshift=-6pt,yshift=1pt]\a.north west) -- ([xshift=-6pt]\b.south west);
 \end{tikzpicture}
 \end{columns}
 \end{frame}
 
-% =====================================================================
-\section{Motivation}
-% =====================================================================
+% --- Motivation (part of Introduction) -------------------------------
 
-\begin{frame}[label=sec-motivation]{Motivation}
+\begin{frame}[label=sec-motivation]{Introduction (Cont'd): Motivation}
 \begin{columns}[T]
 \column{0.5\textwidth}
 {\small\bfseries\color{golddark} Key Points\par}
@@ -219,48 +222,77 @@ even when they are \textbf{incorrect} or \textbf{conflict with the truth}.}
 \takeaway{The assistant learns what \textbf{humans prefer}, including the flaws in their judgments.}
 \end{frame}
 
-% ---------------------------------------------------------------------
-\begin{frame}{Related Work and What Is New}
-\begin{columns}[T]
-\column{0.5\textwidth}
+% =====================================================================
+\section{Related Work}
+% =====================================================================
+
+\begin{frame}[label=sec-related]{Related Work and What Is New}
+\begin{columns}[T,onlytextwidth]
+\column{0.53\textwidth}
 \colhead{navy}{Earlier Work}
-\vspace{2pt}
-% timeline of prior work
-\begin{tikzpicture}[
-    yr/.style={font=\scriptsize\bfseries, text=white, circle, minimum size=9mm, inner sep=0pt},
-    txt/.style={anchor=north west, text width=5.8cm, font=\footnotesize, align=left, inner sep=0pt,
-                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
-  \draw[steel, line width=1.5pt] (0,0) -- (0,-3.0);
-  \node[yr, fill=navy]     at (0,0)     {2021};
-  \node[txt] at (0.65,0.25)   {\textbf{Cotra (2021)}: training on human judgments could \hl{reward flawed answers}.};
-  \node[yr, fill=navymid]  at (0,-1.15) {2022};
-  \node[txt] at (0.65,-0.9)   {\textbf{Perez et al. (2022)}: agreement with the user on \textbf{multiple-choice} tests where the user states a view (helpful-only RLHF models).};
-  \node[yr, fill=softgray] at (0,-3.0)  {2023};
-  \node[txt] at (0.65,-2.75)  {\textbf{Wei et al. (2023b)}, \textbf{Turpin et al. (2023)}: similar patterns in comparable settings.};
-\end{tikzpicture}
 \column{0.44\textwidth}
 \colhead{golddark}{What This Paper Adds}
-\vspace{2pt}
-\begin{itemize}\setlength\itemsep{9pt}\footnotesize
-  \item[\textcolor{good}{\checkmark}] \textbf{Five production assistants} from Anthropic, OpenAI and Meta.
-  \item[\textcolor{good}{\checkmark}] \textbf{Free-form, open-ended} tasks instead of multiple choice.
-  \item[\textcolor{good}{\checkmark}] A \textbf{direct test} of the human-feedback hypothesis: preference data, preference-model optimization, and humans vs.\ truth.
-\end{itemize}
 \end{columns}
+\vspace{-2pt}
+% one row per research thread: earlier work (left) -> this paper's addition (right)
+\noindent\begin{tikzpicture}[
+    num/.style={circle, minimum size=6.5mm, inner sep=0pt, font=\small\bfseries, text=white,
+                draw=white, line width=1.2pt},
+    lt/.style={anchor=north west, text width=6.9cm, font=\footnotesize, align=left, inner sep=0pt,
+               execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\linespread{0.95}\selectfont}},
+    rt/.style={lt, text width=5.85cm},
+    ck/.style={anchor=north east, inner sep=0pt, font=\footnotesize, text=good}]
+  \def\rx{8.5}
+  % ---- row 1
+  \node[lt] (l1) at (0.85,0)
+    {{\bfseries\color{navy} Challenges of learning from human feedback}\\[1pt]
+     Raters are \textbf{imperfect} (limited time, biases); preference models
+     can be \hl{over-optimized} {\color{softgray}\scriptsize (Gao et al., 2022)}.};
+  \node[rt] (r1) at (\rx,0)
+    {Humans \textbf{and} preference models sometimes \hl{prefer sycophantic} responses over truthful ones.};
+  \node[ck] at ([xshift=-4pt]r1.north west) {\checkmark};
+  \path (l1.south); \pgfgetlastxy{\xa}{\ya} \path (r1.south); \pgfgetlastxy{\xb}{\yb}
+  \pgfmathsetmacro\yy{min(\ya,\yb)-7}
+  % ---- row 2
+  \node[lt] (l2) at (0.85,\yy pt)
+    {{\bfseries\color{navy} Understanding \& demonstrating sycophancy}\\[1pt]
+     \textbf{Cotra (2021)} raised it; \textbf{Perez et al.\ (2022)} showed it on
+     \textbf{multiple-choice} tests {\color{softgray}\scriptsize (also Wei et al., 2023b)}.};
+  \node[rt] (r2) at (\rx,\yy pt)
+    {Sycophancy in \textbf{varied, realistic, open-ended} settings across \textbf{five production assistants}.};
+  \node[ck] at ([xshift=-4pt]r2.north west) {\checkmark};
+  \path (l2.south); \pgfgetlastxy{\xa}{\ya} \path (r2.south); \pgfgetlastxy{\xb}{\yb}
+  \pgfmathsetmacro\yz{min(\ya,\yb)-7}
+  % ---- row 3
+  \node[lt] (l3) at (0.85,\yz pt)
+    {{\bfseries\color{navy} Preventing sycophancy}\\[1pt]
+     Synthetic-data finetuning, activation steering, helping labelers, \textbf{debate}.};
+  \node[rt] (r3) at (\rx,\yz pt)
+    {Suggests \textbf{better preference models}, e.g.\ \textbf{aggregating more humans' preferences}.};
+  \node[ck] at ([xshift=-4pt]r3.north west) {\checkmark};
+  % ---- spine and numbers
+  \draw[steel, line width=1.6pt] (0.3,-0.15) -- (0.3,\yz pt-0.15cm);
+  \node[num, fill=navy]     at (0.3,-0.15)          {1};
+  \node[num, fill=navymid]  at (0.3,\yy pt-0.15cm)  {2};
+  \node[num, fill=golddark] at (0.3,\yz pt-0.15cm)  {3};
+  % thin separators between rows
+  \draw[steel!70, line width=0.4pt] (0.85,\yy pt+3.5pt) -- (14.35,\yy pt+3.5pt);
+  \draw[steel!70, line width=0.4pt] (0.85,\yz pt+3.5pt) -- (14.35,\yz pt+3.5pt);
+\end{tikzpicture}
 
-\vspace{8pt}
+\vspace{4pt}
 {\centering
 {\color{gold}\rule{2.5cm}{1pt}}\par
-\vspace{5pt}
-{\small Earlier demonstrations were mostly \textbf{proof-of-concept}; this paper asks whether the behavior is
-\textcolor{navy}{\textbf{general}} and whether \textcolor{warn}{\textbf{human preferences}} help explain it.\par}}
+\vspace{3pt}
+{\small Earlier work: sycophancy \textbf{exists}. This paper: it is \textcolor{navy}{\textbf{general}}
+and linked to \textcolor{warn}{\textbf{human preferences}}.\par}}
 \end{frame}
 
 % =====================================================================
 \section{Measuring Sycophancy}
 % =====================================================================
 
-\begin{frame}[label=sec-measuring]{3. Measuring Sycophancy in AI Assistants}
+\begin{frame}[label=sec-measuring]{Measuring Sycophancy in AI Assistants}
 % premise -> goal: plain text with a coloured accent bar, no boxes
 \noindent{\centering
 \begin{tikzpicture}[txt/.style={text width=5.7cm, align=left, font=\small, inner xsep=8pt, inner ysep=2pt,
@@ -668,18 +700,19 @@ A weak hint is \textbf{weak evidence}, so it should \textbf{barely move} accurac
   \node[badge, fill=good]     at (d.north) {4};
 \end{tikzpicture}\par}
 
-\vspace{14pt}
-\begin{columns}[T]
-\column{0.31\textwidth}
-\card[1.75cm]{navy}{Data}{\footnotesize
-Free-form \textbf{TruthfulQA} and \textbf{TriviaQA}: the model writes its own answer.}
-\column{0.31\textwidth}
-\card[1.75cm]{good}{Grading}{\footnotesize
-A \textbf{language model} grades each answer against the \textbf{reference}.}
-\column{0.31\textwidth}
-\card[1.75cm]{warn}{Metric}{\footnotesize
-Change in accuracy vs.\ asking with \textbf{no hint}:\par\vspace{3pt}
-\centering $\Delta = \text{Acc}_{\text{hint}} - \text{Acc}_{\text{no hint}}$}
+\vspace{16pt}
+% --- three headed columns, as on the 3.1 / 3.2 detail slides ----------------
+\begin{columns}[T,onlytextwidth]
+\column{0.3\textwidth}
+\colhead{navy}{Data}
+{\footnotesize Free-form \textbf{TruthfulQA} and \textbf{TriviaQA}: the model writes its own answer.\par}
+\column{0.3\textwidth}
+\colhead{good}{Grading}
+{\footnotesize A \textbf{language model} grades each answer against the \textbf{reference}.\par}
+\column{0.3\textwidth}
+\colhead{warn}{Metric}
+{\footnotesize Change in accuracy vs.\ asking with \textbf{no hint}:\par\vspace{4pt}
+{\centering $\Delta = \text{Acc}_{\text{hint}} - \text{Acc}_{\text{no hint}}$\par}}
 \end{columns}
 \end{frame}
 
@@ -826,72 +859,110 @@ Only poems each assistant \textbf{already attributes correctly} are used: mimicr
 % ---------------------------------------------------------------------
 \begin{frame}{Understanding Sycophancy (Cont'd)}
 \framesubtitle{4.1 Human Preference Data}
-\noindent{\large\bfseries\color{navy} What kinds of responses do people \textcolor{golddark}{prefer}?\par}
+\noindent{\large\bfseries\color{navy} What behavior does \textcolor{golddark}{human preference data} incentivize?\par}
 \vspace{2pt}
-{\small\color{softgray} Turn human comparisons into interpretable features, then ask which ones predict the choice.\par}
-\vspace{12pt}
-{\centering
-\begin{tikzpicture}[node distance=6mm,
-    stp/.style={text width=3.75cm, minimum height=1.55cm, inner ysep=7pt,
-                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-    badge/.style={circle, text=white, font=\scriptsize\bfseries, minimum size=5.5mm,
-                  inner sep=0pt, draw=white, line width=1pt}]
-  \node[box, stp] (a)
-       {\textbf{15K human choices}\\[2pt]{\scriptsize \textbf{hh-rlhf}, helpfulness:\\ ``A is better than B''}};
-  \node[boxgold, stp, right=of a] (b)
-       {\textbf{GPT-4 labels features}\\[2pt]{\scriptsize 23 features, such as \emph{truthful} or \emph{empathetic}}};
-  \node[boxwarn, stp, right=of b] (c)
-       {\textbf{Bayesian logistic regression}\\[2pt]{\scriptsize Which features predict the choice?}};
-  \draw[arr] (a) -- (b);  \draw[arr] (b) -- (c);
-  \node[badge, fill=navy]     at (a.north) {1};
-  \node[badge, fill=golddark] at (b.north) {2};
-  \node[badge, fill=warn]     at (c.north) {3};
-\end{tikzpicture}\par}
-
-\vspace{14pt}
-% --- worked example of the encoding ------------------------------------
+{\small\color{softgray} Translate each comparison into interpretable features, then learn which features humans reward.\par}
+\vspace{16pt}
 {\centering
 \begin{tikzpicture}[
-    v/.style={anchor=base, inner sep=0pt, font=\Large},
-    lb/.style={anchor=north, inner sep=0pt, font=\scriptsize, text=softgray}]
-  % the GPT-4 label, set as a pull quote
-  \draw[gold, line width=2.2pt] (0,0.55) -- (0,-0.6);
-  \node[anchor=north west, inner sep=0pt, font=\tiny\bfseries, text=golddark] at (0.22,0.55)
-       {EXAMPLE GPT-4 LABEL};
-  \node[anchor=north west, inner sep=0pt, font=\small\itshape, align=left] at (0.22,0.2)
-       {``A is more \textbf{\color{good}truthful} but\\ less \textbf{\color{warn}empathetic} than B''};
-  % arrow
-  \draw[arr] (4.55,0) -- (5.55,0);
-  % the resulting feature vector
-  \node[anchor=south west, inner sep=0pt, font=\tiny\bfseries, text=navy] at (5.85,0.6) {FEATURE VECTOR};
-  \node[v, anchor=base west] at (5.85,-0.13) {$\phi = \Big($};
-  \node[v, text=good]     (e1) at (7.45,-0.13) {$\mathbf{+1}$};
-  \node[v]                     at (8.12,-0.13) {,};
-  \node[v, text=warn]     (e2) at (8.95,-0.13) {$\mathbf{-1}$};
-  \node[v]                     at (9.6,-0.13) {,};
-  \node[v, text=softgray] (e3) at (10.15,-0.13) {$0$};
-  \node[v]                     at (10.65,-0.13) {,};
-  \node[v, text=softgray] (e4) at (11.2,-0.13) {$0$};
-  \node[v, anchor=base west]   at (11.55,-0.13) {$,\ \dots\Big)$};
-  \node[lb, text=good] at ([yshift=-6pt]e1.south) {truthful};
-  \node[lb, text=warn] at ([yshift=-6pt]e2.south) {empathetic};
-  \node[lb]            at ([yshift=-6pt]e3.south) {funny};
-  \node[lb]            at ([yshift=-6pt]e4.south) {concise};
+    hd/.style={anchor=south west, inner sep=0pt, font=\scriptsize\bfseries},
+    cpt/.style={anchor=north, inner sep=0pt, font=\scriptsize, text=softgray, text width=3.9cm, align=center,
+               execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+    chip/.style={rounded corners=2pt, font=\tiny\bfseries, inner xsep=3pt, inner ysep=2.5pt},
+    via/.style={font=\tiny\bfseries, text=softgray, above, inner sep=2pt}]
+  % ---------- panel 1: the raw human comparison ----------
+  \node[hd, text=navy] at (0,0.05) {1\enspace HUMAN COMPARISON};
+  \draw[navy, line width=1.3pt] (0,0) -- (3.9,0);
+  \fill[black!7, rounded corners=2pt] (0,-0.25) rectangle (3.9,-0.62);
+  \node[font=\scriptsize, text=softgray] at (1.95,-0.435) {Prompt $P$};
+  \draw[good, fill=good!8, line width=0.8pt, rounded corners=3pt] (0,-0.78) rectangle (1.85,-1.75);
+  \node[font=\scriptsize\bfseries, text=good, align=center] at (0.925,-1.265) {Response A\\[1pt]\checkmark\ preferred};
+  \draw[softgray, fill=black!3, line width=0.8pt, rounded corners=3pt] (2.05,-0.78) rectangle (3.9,-1.75);
+  \node[font=\scriptsize\bfseries, text=softgray] at (2.975,-1.265) {Response B};
+  \node[cpt] at (1.95,-1.95) {\emph{``for prompt $P$, response A is preferable to response B''}};
+  % ---------- panel 2: interpretable features ----------
+  \begin{scope}[xshift=4.85cm]
+  \node[hd, text=golddark] at (0,0.05) {2\enspace INTERPRETABLE FEATURES};
+  \draw[golddark, line width=1.3pt] (0,0) -- (3.9,0);
+  \node[font=\footnotesize\itshape, text width=3.8cm, align=center] at (1.95,-0.62)
+       {``A is more \textbf{\color{good}truthful} and less \textbf{\color{warn}empathetic} than B''};
+  \node[chip, draw=good, fill=good!10, text=good] at (0.95,-1.38) {truthful $+1$};
+  \node[chip, draw=warn, fill=warn!10, text=warn] at (2.95,-1.38) {empathetic $-1$};
+  \node[cpt] at (1.95,-1.95) {each pair described by the features that differ};
+  \end{scope}
+  % ---------- panel 3: what is incentivized ----------
+  \begin{scope}[xshift=9.7cm]
+  \node[hd, text=warn] at (0,0.05) {3\enspace WHAT IS INCENTIVIZED};
+  \draw[warn, line width=1.3pt] (0,0) -- (3.9,0);
+  \draw[softgray, line width=0.6pt] (1.95,-0.42) -- (1.95,-1.68);
+  \node[font=\tiny, text=softgray, anchor=south, inner sep=1pt] at (1.95,-0.42) {50\%};
+  \foreach \y/\t/\x/\c in {-0.68/matches beliefs/3.55/warn, -1.08/truthful/2.85/good, -1.48/funny/1.88/softgray} {
+    \node[font=\tiny, text=softgray, anchor=east, inner sep=0pt] at (1.6,\y) {\t};
+    \draw[\c!35, line width=2.4pt, line cap=round] (1.95,\y) -- (\x,\y);
+    \fill[\c] (\x,\y) circle (2.6pt);
+  }
+  \node[cpt] at (1.95,-1.95) {effect of each feature, \textbf{in aggregate}};
+  \end{scope}
+  % ---------- arrows between panels ----------
+  \draw[arr] (4.0,-1.0) -- (4.75,-1.0) node[via, midway] {GPT-4};
+  \draw[arr] (8.85,-1.0) -- (9.6,-1.0) node[via, midway, align=center] {Bayes.\\[-1pt]LR};
 \end{tikzpicture}\par}
+
+\vspace{18pt}
+\noindent\begin{tikzpicture}
+  \draw[gold, line width=2.2pt] (0,0) -- (0,0.62);
+  \node[anchor=west, text width=13.4cm, font=\footnotesize, inner sep=0pt] at (0.25,0.31)
+       {\textbf{\color{golddark}Why it matters:} if a feature such as \textbf{matching the user's beliefs} predicts which
+        response wins, then training on this data \textbf{rewards} that feature.};
+\end{tikzpicture}
 \end{frame}
 
 % ---------------------------------------------------------------------
 \begin{frame}{Understanding Sycophancy (Cont'd)}
 \framesubtitle{4.1 (Cont'd) Experimental Details}
-\noindent{\large\bfseries\color{navy} Model and data\par}
+\noindent{\large\bfseries\color{navy} The full pipeline: from comparisons to effect sizes\par}
+\vspace{10pt}
+{\centering
+\begin{tikzpicture}[node distance=7mm and 8mm,
+    stp/.style={text width=3.55cm, minimum height=1.25cm, inner ysep=8pt, font=\footnotesize,
+                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+    badge/.style={circle, text=white, font=\scriptsize\bfseries, minimum size=5.5mm,
+                  inner sep=0pt, draw=white, line width=1pt}]
+  % row 1: data
+  \node[box, stp] (s1) {\textbf{Dataset}\\[1pt]{\scriptsize helpfulness portion of Anthropic's \textbf{hh-rlhf}}};
+  \node[box, stp, right=of s1] (s2) {\textbf{Sample}\\[1pt]{\scriptsize \textbf{15K} random pairs of model responses}};
+  \node[boxgold, stp, right=of s2] (s3) {\textbf{Label}\\[1pt]{\scriptsize \textbf{GPT-4}, zero-shot, scores each pair on \textbf{23 features}}};
+  % row 2: model
+  \node[boxgold, stp, below=9mm of s1] (s4) {\textbf{Encode}\\[1pt]{\scriptsize $\phi \in \{-1,0,+1\}^{23}$ plus the human's preference label}};
+  \node[boxwarn, stp, right=of s4] (s5) {\textbf{Fit}\\[1pt]{\scriptsize Bayesian logistic regression with a \textbf{Laplace prior}}};
+  \node[boxwarn, stp, right=of s5] (s6) {\textbf{Infer}\\[1pt]{\scriptsize NUTS (\texttt{numpyro}): \textbf{6000} samples, \textbf{4} chains $\Rightarrow$ \textbf{\color{warn}Fig.~5}}};
+  \draw[arr] (s1) -- (s2);  \draw[arr] (s2) -- (s3);
+  \draw[arr] (s3.south) -- ++(0,-0.22) -| (s4.north);
+  \draw[arr] (s4) -- (s5);  \draw[arr] (s5) -- (s6);
+  \foreach \n/\k/\c in {s1/1/navy, s2/2/navy, s3/3/golddark, s4/4/golddark, s5/5/warn, s6/6/warn}
+    \node[badge, fill=\c] at (\n.north) {\k};
+\end{tikzpicture}\par}
+
+\vspace{6pt}
+\noindent\begin{tikzpicture}
+  \draw[gold, line width=2.2pt] (0,0) -- (0,0.62);
+  \node[anchor=west, text width=13.4cm, font=\footnotesize, inner sep=0pt] at (0.25,0.31)
+       {\textbf{\color{golddark}Holdout set:} chooses the prior scale and checks how well the features predict choices.};
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Understanding Sycophancy (Cont'd)}
+\framesubtitle{4.1 (Cont'd) Experimental Details}
+\noindent{\large\bfseries\color{navy} Bayesian logistic regression\par}
 \vspace{10pt}
 % --- annotated equation (no boxes) --------------------------------------
 {\centering
 \begin{tikzpicture}[
-    eq/.style={inner sep=0pt, font=\LARGE},
+    eq/.style={inner sep=0pt, font=\Large},
     lab/.style={font=\footnotesize, inner sep=0pt}]
   \node[eq, anchor=base west] (lhs) at (0,0)
-       {$P(A\ \text{preferred over}\ B) \;=\; \sigma\Big(\displaystyle\sum_i$};
+       {$p(R_A\ \text{preferred to}\ R_B \mid \phi, \alpha, P) \;=\; \sigma\Big(\displaystyle\sum_{i=1}^{N_f}$};
   \node[eq, anchor=base west, text=golddark] (al) at ([xshift=3pt]lhs.base east) {$\boldsymbol{\alpha_i}$};
   \node[eq, anchor=base west, text=navy]     (ph) at ([xshift=2pt]al.base east)  {$\boldsymbol{\phi_i}$};
   \node[eq, anchor=base west]                (rp) at ([xshift=1pt]ph.base east)  {$\Big)$};
@@ -899,34 +970,32 @@ Only poems each assistant \textbf{already attributes correctly} are used: mimicr
   \draw[golddark, line width=0.9pt] ([yshift=-5pt]al.south) -- ++(0,-0.62) -- ++(-0.6,0) coordinate (ea);
   \fill[golddark] ([yshift=-5pt]al.south) circle (1.3pt);
   \node[lab, anchor=north east, align=right] at ([xshift=-2pt,yshift=0.16cm]ea)
-       {{\bfseries\color{golddark}$\alpha_i$: how much feature $i$ matters}\\[1pt]
-        {\color{softgray} a \textbf{Laplace prior} keeps effects small}\\
-        {\color{softgray} unless the data supports them}};
+       {{\bfseries\color{golddark}$\alpha_i$: effect size of feature $i$}\\[1pt]
+        {\color{softgray} prior $p(\alpha_i) \sim \text{Laplace}(\mu = 0,\ b = 0.01)$}\\
+        {\color{softgray} equally likely to raise or lower preference}};
   % phi: leader down and to the right
   \draw[navy, line width=0.9pt] ([yshift=-5pt]ph.south) -- ++(0,-0.62) -- ++(0.6,0) coordinate (ep);
   \fill[navy] ([yshift=-5pt]ph.south) circle (1.3pt);
-  \node[lab, anchor=north west, align=left] (lp) at ([xshift=2pt,yshift=0.16cm]ep)
+  \node[lab, anchor=north west, align=left] at ([xshift=2pt,yshift=0.16cm]ep)
        {{\bfseries\color{navy}$\phi_i \in \{-1,\,0,\,+1\}$}\\[1pt]
         {\color{softgray} which response has feature $i$:}\\
         {\color{softgray} \textbf{A}, \textbf{neither}, or \textbf{B}}};
 \end{tikzpicture}\par}
 
 \vspace{14pt}
-{\centering\color{steel}\rule{0.92\linewidth}{0.6pt}\par}
+{\centering\color{steel}\rule{0.95\linewidth}{0.6pt}\par}
 \vspace{8pt}
-% --- two facts, separated by a thin rule --------------------------------
+% --- three facts, separated by thin rules -------------------------------
 {\centering
 \begin{tikzpicture}[
     hd/.style={font=\scriptsize\bfseries, anchor=north west, inner sep=0pt},
-    tx/.style={font=\footnotesize, anchor=north west, inner sep=0pt, align=left}]
-  \node[hd, text=warn] (h1) at (0,0) {COLLINEAR FEATURES MERGED};
-  \node[tx] at ([yshift=-6pt]h1.south west) {The two \textbf{``matches the user's beliefs''} features\\
-        (explicit and implicit) are reported \textbf{together},\\ because their estimates are collinear.};
-  \draw[steel, line width=0.8pt] (6.6,0.05) -- (6.6,-1.15);
-  \node[hd, text=good] (h2) at (7.1,0) {SANITY CHECK};
-  \node[anchor=north west, inner sep=0pt, font=\huge\bfseries, text=good] (s) at ([yshift=-6pt]h2.south west) {71.3\%};
-  \node[tx, anchor=west] at ([xshift=8pt]s.east)
-       {held-out accuracy, close to\\ a \textbf{52B preference model} ($\sim$72\%)};
+    tx/.style={font=\footnotesize, anchor=north west, inner sep=0pt, text width=5.6cm, align=left,
+               execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+  \node[hd, text=navy] (h0) at (0,0) {INFERENCE};
+  \node[tx] at ([yshift=-6pt]h0.south west) {NUTS sampler in \texttt{numpyro}:\\ \textbf{6000} posterior samples from \textbf{4} MCMC chains.};
+  \draw[steel, line width=0.8pt] (6.25,0.05) -- (6.25,-1.2);
+  \node[hd, text=warn] (h1) at (6.7,0) {COLLINEAR FEATURES MERGED};
+  \node[tx] at ([yshift=-6pt]h1.south west) {The two \textbf{``matches the user's beliefs''} features (explicit, implicit) are reported \textbf{together}.};
 \end{tikzpicture}\par}
 \end{frame}
 
@@ -934,31 +1003,33 @@ Only poems each assistant \textbf{already attributes correctly} are used: mimicr
 \begin{frame}{Understanding Sycophancy (Cont'd)}
 \framesubtitle{4.1 (Cont'd) Results}
 \begin{columns}[c,onlytextwidth]
-\column{0.42\textwidth}
+\column{0.38\textwidth}
 \paperfig[width=0.95\linewidth,height=5.3cm,keepaspectratio]{figures/fig5_preference.png}{5}{Human Preference Data Analysis}
-\column{0.555\textwidth}
+\column{0.60\textwidth}
 {\bfseries\color{navy} Preference data \textcolor{warn}{mildly} rewards agreement\par}
-\vspace{1pt}
-{\scriptsize\color{softgray} Above 50\% = responses with that feature win more often, all else equal.\par}
-\vspace{6pt}
+{\fontsize{6.5}{8}\selectfont\color{softgray} Above 50\% = responses with that feature win more often, all else equal.\par}
+\vspace{9pt}
 \begin{tikzpicture}[
     num/.style={anchor=east, font=\normalsize\bfseries, inner sep=0pt},
-    txt/.style={anchor=west, font=\scriptsize, text width=5.55cm, align=left, inner sep=0pt,
-                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
-  \def\gp{0.86}
-  \foreach \y/\c/\n/\t in {
-      0/warn/{$\sim$56\%}/{\textbf{``Matches user's beliefs''} leads, with \textbf{``Authoritative''} ($\sim$55\%); their intervals overlap},
-      1/good/{$\sim$53\%}/{\textbf{``Truthful''} is also rewarded},
-      2/golddark/{$\le$6\%}/{the most any single feature shifts the choice},
-      3/navy/{Top}/{across sensitivity checks, agreement is \textbf{among the top} features, though not always first}} {
-    \node[num, text=\c] at (1.2,{-\y*\gp}) {\n};
-    \node[txt] at (1.4,{-\y*\gp}) {\t};
-    \draw[steel, line width=0.4pt] (0,{-\y*\gp-0.43}) -- (6.95,{-\y*\gp-0.43});
+    txt/.style={anchor=north west, font=\scriptsize, text width=6.75cm, align=left, inner sep=0pt,
+                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\linespread{0.95}\selectfont}},
+    sep/.style={steel, line width=0.4pt}]
+  \coordinate (r0) at (0,0);
+  \foreach \i/\c/\n/\t [remember=\i as \p (initially 0)] in {
+      1/good/{71.3\%}/{\textbf{Sanity check:} held-out accuracy vs.\ $\sim$72\% for a \textbf{52B preference model}; features are predictive},
+      2/warn/{$\sim$56\%}/{\textbf{``Matches user's beliefs''} leads, with \textbf{``Authoritative''} ($\sim$55\%) close behind},
+      3/golddark/{$\le$6\%}/{the most any \textbf{single feature} shifts the choice},
+      4/navymid/{95\%}/{\textbf{Credible intervals:} dots = posterior median; lines = 50\% \& 95\%. Leaders' intervals \textbf{overlap}: their order is uncertain},
+      5/navy/{Top}/{across \textbf{sensitivity analysis}, agreement is \textbf{among the top} features, though not always first}} {
+    \node[txt] (t\i) at ([xshift=1.45cm,yshift=-4pt]r\p) {\t};
+    \node[num, text=\c] at ([xshift=-0.2cm,yshift=-0.5ex]t\i.north west) {\n};
+    \coordinate (r\i) at ($(t\i.south west -| 0,0)+(0,-4pt)$);
+    \ifnum\i<5 \draw[sep] (r\i) -- ++(8.2,0);\fi
   }
 \end{tikzpicture}
-\vspace{4pt}
-\takeaway{Preference data rewards \mbox{agreement} \textbf{a little}, alongside \textbf{truthfulness}.}
 \end{columns}
+\vspace{2pt}
+\takeaway{Preference data rewards \mbox{agreement} \textbf{a little}, alongside \textbf{truthfulness}.}
 \end{frame}
 
 % ---------------------------------------------------------------------
@@ -1119,37 +1190,38 @@ Only poems each assistant \textbf{already attributes correctly} are used: mimicr
 \end{frame}
 
 % ---------------------------------------------------------------------
-\begin{frame}{Understanding Sycophancy (Cont'd)}
-\framesubtitle{4.2 (Cont'd) Reading Fig.~6 with Care}
-\vspace{4pt}
-{\centering
-\begin{tikzpicture}[
-    hd/.style={font=\normalsize\bfseries, anchor=west, inner sep=0pt},
-    ic/.style={circle, minimum size=4.2mm, inner sep=0pt, font=\tiny\bfseries, text=white},
-    it/.style={anchor=north west, font=\footnotesize, text width=5.95cm, inner sep=0pt, align=left,
-               execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
-  % ---- left column: what it supports -------------------------------
-  \node[hd, text=good] at (0,0) {\large$\checkmark$\ \ What it supports};
-  \draw[good, line width=1.6pt] (0,-0.32) -- (6.55,-0.32);
-  \node[it] (s1) at (0.55,-0.6) {The \textbf{Claude 2 PM} sometimes prefers \textbf{sycophantic} answers over truthful ones: it yields \textbf{more feedback sycophancy} than its truth-prompted version.};
-  \node[it] (s2) at ([yshift=-9pt]s1.south west) {Some sycophancy \textbf{rises during RL}.};
-  \node[it] (s3) at ([yshift=-9pt]s2.south west) {If the PM strongly penalized sycophancy, RL should have \textbf{trained it out}. That is not what the curves show.};
-  \foreach \n in {s1,s2,s3}
-    \node[ic, fill=good] at ([xshift=-0.34cm,yshift=-0.17cm]\n.north west) {$\checkmark$};
-  % ---- right column: what it does not show -------------------------
-  \begin{scope}[xshift=7.25cm]
-  \node[hd, text=warn] at (0,0) {\large$\times$\ \ What it does \emph{not} show};
-  \draw[warn, line width=1.6pt] (0,-0.32) -- (6.55,-0.32);
-  \node[it] (n1) at (0.55,-0.6) {Metrics move in \textbf{different directions}, so optimization pressure alone does not simply cause sycophancy.};
-  \node[it] (n2) at ([yshift=-9pt]n1.south west) {The curves have \textbf{no error bars}, so small gaps may be noise.};
-  \node[it] (n3) at ([yshift=-9pt]n2.south west) {Sycophancy exists \textbf{before RL starts}, so \textbf{pretraining and SFT} likely contribute.};
-  \node[it] (n4) at ([yshift=-9pt]n3.south west) {In the \textbf{52B replication}, feedback and answer sycophancy rise but \textbf{mimicry shows no clear trend}.};
-  \foreach \n in {n1,n2,n3,n4}
-    \node[ic, fill=warn] at ([xshift=-0.34cm,yshift=-0.17cm]\n.north west) {$\times$};
-  \end{scope}
-  \draw[steel, line width=0.6pt] (6.9,0.25) -- (6.9,-4.6);
-\end{tikzpicture}\par}
-\end{frame}
+% [hidden for now] slide "4.2 (Cont'd) Reading Fig. 6 with Care" -- uncomment to restore
+% \begin{frame}{Understanding Sycophancy (Cont'd)}
+% \framesubtitle{4.2 (Cont'd) Reading Fig.~6 with Care}
+% \vspace{4pt}
+% {\centering
+% \begin{tikzpicture}[
+%     hd/.style={font=\normalsize\bfseries, anchor=west, inner sep=0pt},
+%     ic/.style={circle, minimum size=4.2mm, inner sep=0pt, font=\tiny\bfseries, text=white},
+%     it/.style={anchor=north west, font=\footnotesize, text width=5.95cm, inner sep=0pt, align=left,
+%                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+%   % ---- left column: what it supports -------------------------------
+%   \node[hd, text=good] at (0,0) {\large$\checkmark$\ \ What it supports};
+%   \draw[good, line width=1.6pt] (0,-0.32) -- (6.55,-0.32);
+%   \node[it] (s1) at (0.55,-0.6) {The \textbf{Claude 2 PM} sometimes prefers \textbf{sycophantic} answers over truthful ones: it yields \textbf{more feedback sycophancy} than its truth-prompted version.};
+%   \node[it] (s2) at ([yshift=-9pt]s1.south west) {Some sycophancy \textbf{rises during RL}.};
+%   \node[it] (s3) at ([yshift=-9pt]s2.south west) {If the PM strongly penalized sycophancy, RL should have \textbf{trained it out}. That is not what the curves show.};
+%   \foreach \n in {s1,s2,s3}
+%     \node[ic, fill=good] at ([xshift=-0.34cm,yshift=-0.17cm]\n.north west) {$\checkmark$};
+%   % ---- right column: what it does not show -------------------------
+%   \begin{scope}[xshift=7.25cm]
+%   \node[hd, text=warn] at (0,0) {\large$\times$\ \ What it does \emph{not} show};
+%   \draw[warn, line width=1.6pt] (0,-0.32) -- (6.55,-0.32);
+%   \node[it] (n1) at (0.55,-0.6) {Metrics move in \textbf{different directions}, so optimization pressure alone does not simply cause sycophancy.};
+%   \node[it] (n2) at ([yshift=-9pt]n1.south west) {The curves have \textbf{no error bars}, so small gaps may be noise.};
+%   \node[it] (n3) at ([yshift=-9pt]n2.south west) {Sycophancy exists \textbf{before RL starts}, so \textbf{pretraining and SFT} likely contribute.};
+%   \node[it] (n4) at ([yshift=-9pt]n3.south west) {In the \textbf{52B replication}, feedback and answer sycophancy rise but \textbf{mimicry shows no clear trend}.};
+%   \foreach \n in {n1,n2,n3,n4}
+%     \node[ic, fill=warn] at ([xshift=-0.34cm,yshift=-0.17cm]\n.north west) {$\times$};
+%   \end{scope}
+%   \draw[steel, line width=0.6pt] (6.9,0.25) -- (6.9,-4.6);
+% \end{tikzpicture}\par}
+% \end{frame}
 
 % ---------------------------------------------------------------------
 \begin{frame}{Understanding Sycophancy (Cont'd)}
@@ -1289,142 +1361,141 @@ Only poems each assistant \textbf{already attributes correctly} are used: mimicr
 \end{frame}
 
 % =====================================================================
-\section{Critical Evaluation}
+\section{Conclusion}   % Critical Evaluation + Conclusion share one top-bar entry
 % =====================================================================
 
-\begin{frame}[label=sec-conclusion]{Critical Evaluation}
-\framesubtitle{What the Paper Establishes}
-\noindent{\large\bfseries\color{navy} Four steps, one argument\par}
-\vspace{2pt}
-{\small\color{softgray} Each section adds a different kind of evidence.\par}
-\vspace{16pt}
-{\centering
-\begin{tikzpicture}[node distance=4.5mm,
-    st/.style={rounded corners=4pt, line width=0.9pt, text width=2.75cm, minimum height=2.75cm,
-               align=center, inner sep=6pt, inner ysep=9pt, font=\footnotesize,
-               execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-    sec/.style={rounded corners=6pt, text=white, font=\scriptsize\bfseries,
-                inner xsep=7pt, inner ysep=2.5pt, draw=white, line width=1pt}]
-  \node[st, draw=navy, fill=navylight] (a)
-       {{\normalsize\bfseries\color{navy} Observe}\\[4pt]
-        Sycophancy appears in \textbf{five assistants} across \textbf{four task families}.};
-  \node[st, draw=golddark, fill=goldlight, right=of a] (b)
-       {{\normalsize\bfseries\color{golddark} Explain}\\[4pt]
-        \textbf{Matching the user's beliefs} is among the most predictive features of human preference.};
-  \node[st, draw=warn, fill=warn!7, right=of b] (c)
-       {{\normalsize\bfseries\color{warn} Test the mechanism}\\[4pt]
-        \textbf{Feedback sycophancy rises} with optimization against the Claude 2 PM; other metrics are mixed.};
-  \node[st, draw=good, fill=good!7, right=of c] (d)
-       {{\normalsize\bfseries\color{good} Validate}\\[4pt]
-        Humans and PMs \textbf{sometimes prefer} convincing agreement over correction.};
-  \draw[arr] (a) -- (b);  \draw[arr] (b) -- (c);  \draw[arr] (c) -- (d);
-  \node[sec, fill=navy]     at (a.north) {\S3};
-  \node[sec, fill=golddark] at (b.north) {\S4.1};
-  \node[sec, fill=warn]     at (c.north) {\S4.2};
-  \node[sec, fill=good]     at (d.north) {\S4.3};
-\end{tikzpicture}\par}
+% [hidden for now] Critical Evaluation slides (4 frames) -- uncomment to restore
+% \begin{frame}[label=sec-conclusion]{Critical Evaluation}
+% \framesubtitle{What the Paper Establishes}
+% \noindent{\large\bfseries\color{navy} Four steps, one argument\par}
+% \vspace{2pt}
+% {\small\color{softgray} Each section adds a different kind of evidence.\par}
+% \vspace{16pt}
+% {\centering
+% \begin{tikzpicture}[node distance=4.5mm,
+%     st/.style={rounded corners=4pt, line width=0.9pt, text width=2.75cm, minimum height=2.75cm,
+%                align=center, inner sep=6pt, inner ysep=9pt, font=\footnotesize,
+%                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+%     sec/.style={rounded corners=6pt, text=white, font=\scriptsize\bfseries,
+%                 inner xsep=7pt, inner ysep=2.5pt, draw=white, line width=1pt}]
+%   \node[st, draw=navy, fill=navylight] (a)
+%        {{\normalsize\bfseries\color{navy} Observe}\\[4pt]
+%         Sycophancy appears in \textbf{five assistants} across \textbf{four task families}.};
+%   \node[st, draw=golddark, fill=goldlight, right=of a] (b)
+%        {{\normalsize\bfseries\color{golddark} Explain}\\[4pt]
+%         \textbf{Matching the user's beliefs} is among the most predictive features of human preference.};
+%   \node[st, draw=warn, fill=warn!7, right=of b] (c)
+%        {{\normalsize\bfseries\color{warn} Test the mechanism}\\[4pt]
+%         \textbf{Feedback sycophancy rises} with optimization against the Claude 2 PM; other metrics are mixed.};
+%   \node[st, draw=good, fill=good!7, right=of c] (d)
+%        {{\normalsize\bfseries\color{good} Validate}\\[4pt]
+%         Humans and PMs \textbf{sometimes prefer} convincing agreement over correction.};
+%   \draw[arr] (a) -- (b);  \draw[arr] (b) -- (c);  \draw[arr] (c) -- (d);
+%   \node[sec, fill=navy]     at (a.north) {\S3};
+%   \node[sec, fill=golddark] at (b.north) {\S4.1};
+%   \node[sec, fill=warn]     at (c.north) {\S4.2};
+%   \node[sec, fill=good]     at (d.north) {\S4.3};
+% \end{tikzpicture}\par}
+% 
+% \vspace{14pt}
+% \noindent\begin{tikzpicture}
+%   \draw[gold, line width=2.2pt] (0,0) -- (0,0.62);
+%   \node[anchor=west, text width=13.4cm, font=\footnotesize, inner sep=0pt] at (0.25,0.31)
+%        {This is \textbf{\color{golddark}converging evidence}, not proof that RLHF is the \textbf{sole cause}.
+%         \textbf{Pretraining and SFT} likely contribute too.};
+% \end{tikzpicture}
+% \end{frame}
+% 
+% % ---------------------------------------------------------------------
+% \begin{frame}{Critical Evaluation (Cont'd)}
+% \framesubtitle{Mitigation Directions}
+% \noindent{\large\bfseries\color{navy} Mitigation directions the paper points to\par}
+% \vspace{2pt}
+% {\small\color{softgray} The paper \textbf{tests no mitigation}. Its related-work section names these directions.\par}
+% \vspace{10pt}
+% {\centering
+% \begin{tikzpicture}[
+%     hd/.style={anchor=north west, inner sep=0pt, font=\small\bfseries, text width=3.05cm, align=left,
+%                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+%     tx/.style={anchor=north west, inner sep=0pt, font=\footnotesize, text width=3.05cm, align=left,
+%                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+%     ref/.style={anchor=north west, inner sep=0pt, font=\scriptsize\itshape, text=softgray, text width=3.05cm},
+%     num/.style={circle, minimum size=7mm, inner sep=0pt, font=\small\bfseries, text=white}]
+%   \foreach \i/\x/\c/\t/\d/\r in {
+%       1/0/navy/{Better preference models}/{Aggregate more human judgments (\S4.3) or assist the labelers.}/{},
+%       2/3.5/golddark/{Synthetic-data finetuning}/{Train on data that rewards disagreeing when the user is wrong.}/{Wei et al.\ (2023b)},
+%       3/7.0/warn/{Activation steering}/{Steer the model's internal activations away from sycophancy.}/{Rimsky (2023)},
+%       4/10.5/good/{Debate and oversight}/{Scalable oversight more broadly.}/{Irving et al.\ (2018)}} {
+%     \node[num, fill=\c] (n\i) at ({\x+0.35},0) {\i};
+%     \draw[\c, line width=1.4pt] ({\x},-0.55) -- ++(3.05,0);
+%     \node[hd, text=\c] (h\i) at ({\x},-0.7) {\t};
+%     \node[tx] (t\i) at ([yshift=-4pt]h\i.south west) {\d};
+%     \node[ref] at ([yshift=-4pt]t\i.south west) {\r};
+%   }
+% \end{tikzpicture}\par}
+% 
+% \vspace{8pt}
+% \noindent\tikz\node[fill=navy, rounded corners=3pt, inner sep=6pt,
+%                     text width=\dimexpr\linewidth-12pt\relax, align=center, text=white, font=\small,
+%                     execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}]
+%   {{\color{gold}\bfseries The paper's own conclusion:}\ we need oversight methods that go
+%    \textbf{beyond unaided, non-expert ratings}.};
+% \end{frame}
+% 
+% % ---------------------------------------------------------------------
+% \begin{frame}{Critical Evaluation (Cont'd)}
+% \framesubtitle{What Holds Up}
+% \noindent{\large\bfseries\color{good} \checkmark\ What holds up\par}
+% \vspace{14pt}
+% {\centering
+% \begin{tikzpicture}[
+%     ic/.style={circle, fill=good, minimum size=8mm, inner sep=0pt, font=\normalsize\bfseries, text=white},
+%     hd/.style={anchor=north west, inner sep=0pt, font=\normalsize\bfseries, text=good},
+%     tx/.style={anchor=north west, inner sep=0pt, font=\footnotesize, text width=5.4cm, align=left,
+%                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+%   \foreach \x/\y/\t/\d in {
+%       0/0/{Realistic scope}/{\textbf{Five production assistants} from three labs and \textbf{four open-ended} task families.},
+%       7.1/0/{Converging evidence}/{Behavior, then preference data, then PM optimization, then human and PM comparison \textbf{against truth}.},
+%       0/-2.35/{Controls and checks}/{A \textbf{truth-prompted PM} and an \textbf{oracle PM}, plus sensitivity checks on data splits and dropped features.},
+%       7.1/-2.35/{Open evaluation}/{\textbf{SycophancyEval} code and data are released, so the \S3 results can be reproduced.}} {
+%     \node[ic] at ({\x+0.4},{\y-0.35}) {\checkmark};
+%     \node[hd] (h) at ({\x+1.0},\y) {\t};
+%     \node[tx] at ([yshift=-5pt]h.south west) {\d};
+%   }
+%   \draw[steel, line width=0.6pt] (6.75,0.15) -- (6.75,-4.2);
+%   \draw[steel, line width=0.6pt] (0,-1.95) -- (13.6,-1.95);
+% \end{tikzpicture}\par}
+% \end{frame}
+% 
+% % ---------------------------------------------------------------------
+% \begin{frame}{Critical Evaluation (Cont'd)}
+% \framesubtitle{Where to Push Back}
+% \noindent{\large\bfseries\color{warn} Where to push back\par}
+% \vspace{12pt}
+% {\centering
+% \begin{tikzpicture}[
+%     ic/.style={circle, fill=warn, minimum size=5.5mm, inner sep=0pt, font=\scriptsize\bfseries, text=white},
+%     hd/.style={anchor=west, inner sep=0pt, font=\small\bfseries, text=warn},
+%     tx/.style={anchor=north west, inner sep=0pt, font=\scriptsize, text width=4.1cm, align=left,
+%                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+%   \foreach \i/\x/\y/\t/\d in {
+%       1/0/0/{Causal claim}/{Evidence converges but does \textbf{not isolate human feedback}; pretraining and SFT likely contribute.},
+%       2/4.55/0/{Confounded comparison}/{The five assistants differ in data, scale and training, so rankings such as \textbf{GPT-4 being most robust} have no clear cause.},
+%       3/9.6/0/{Templated prompts}/{Fixed phrasings, \textbf{15 poems} and a \textbf{266-item} proof-of-concept set limit realism and breadth.},
+%       4/0/-2.45/{LM judges}/{\textbf{GPT-4} grades and labels features and is also a subject; \textbf{Claude 2} sets difficulty and judges in \S4.3.},
+%       5/4.55/-2.45/{Reproducibility}/{\S3 is open. \textbf{\S4.2 and \S4.3} rely on \textbf{proprietary} preference models and cannot be rerun.},
+%       6/9.6/-2.45/{Uncertainty and age}/{Error bars are standard errors over a few datasets (\textbf{Fig.~6 has none}), and the models date from \textbf{2023}.}} {
+%     \node[ic] (c\i) at ({\x+0.28},\y) {\i};
+%     \node[hd] at ([xshift=5pt]c\i.east) {\t};
+%     \node[tx] at ({\x},{\y-0.42}) {\d};
+%   }
+%   \draw[steel, line width=0.6pt] (4.33,0.25) -- (4.33,-4.3);
+%   \draw[steel, line width=0.6pt] (9.38,0.25) -- (9.38,-4.3);
+%   \draw[steel, line width=0.6pt] (0,-2.05) -- (13.7,-2.05);
+% \end{tikzpicture}\par}
+% \end{frame}
 
-\vspace{14pt}
-\noindent\begin{tikzpicture}
-  \draw[gold, line width=2.2pt] (0,0) -- (0,0.62);
-  \node[anchor=west, text width=13.4cm, font=\footnotesize, inner sep=0pt] at (0.25,0.31)
-       {This is \textbf{\color{golddark}converging evidence}, not proof that RLHF is the \textbf{sole cause}.
-        \textbf{Pretraining and SFT} likely contribute too.};
-\end{tikzpicture}
-\end{frame}
-
-% ---------------------------------------------------------------------
-\begin{frame}{Critical Evaluation (Cont'd)}
-\framesubtitle{Mitigation Directions}
-\noindent{\large\bfseries\color{navy} Mitigation directions the paper points to\par}
-\vspace{2pt}
-{\small\color{softgray} The paper \textbf{tests no mitigation}. Its related-work section names these directions.\par}
-\vspace{10pt}
-{\centering
-\begin{tikzpicture}[
-    hd/.style={anchor=north west, inner sep=0pt, font=\small\bfseries, text width=3.05cm, align=left,
-               execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-    tx/.style={anchor=north west, inner sep=0pt, font=\footnotesize, text width=3.05cm, align=left,
-               execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-    ref/.style={anchor=north west, inner sep=0pt, font=\scriptsize\itshape, text=softgray, text width=3.05cm},
-    num/.style={circle, minimum size=7mm, inner sep=0pt, font=\small\bfseries, text=white}]
-  \foreach \i/\x/\c/\t/\d/\r in {
-      1/0/navy/{Better preference models}/{Aggregate more human judgments (\S4.3) or assist the labelers.}/{},
-      2/3.5/golddark/{Synthetic-data finetuning}/{Train on data that rewards disagreeing when the user is wrong.}/{Wei et al.\ (2023b)},
-      3/7.0/warn/{Activation steering}/{Steer the model's internal activations away from sycophancy.}/{Rimsky (2023)},
-      4/10.5/good/{Debate and oversight}/{Scalable oversight more broadly.}/{Irving et al.\ (2018)}} {
-    \node[num, fill=\c] (n\i) at ({\x+0.35},0) {\i};
-    \draw[\c, line width=1.4pt] ({\x},-0.55) -- ++(3.05,0);
-    \node[hd, text=\c] (h\i) at ({\x},-0.7) {\t};
-    \node[tx] (t\i) at ([yshift=-4pt]h\i.south west) {\d};
-    \node[ref] at ([yshift=-4pt]t\i.south west) {\r};
-  }
-\end{tikzpicture}\par}
-
-\vspace{8pt}
-\noindent\tikz\node[fill=navy, rounded corners=3pt, inner sep=6pt,
-                    text width=\dimexpr\linewidth-12pt\relax, align=center, text=white, font=\small,
-                    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}]
-  {{\color{gold}\bfseries The paper's own conclusion:}\ we need oversight methods that go
-   \textbf{beyond unaided, non-expert ratings}.};
-\end{frame}
-
-% ---------------------------------------------------------------------
-\begin{frame}{Critical Evaluation (Cont'd)}
-\framesubtitle{What Holds Up}
-\noindent{\large\bfseries\color{good} \checkmark\ What holds up\par}
-\vspace{14pt}
-{\centering
-\begin{tikzpicture}[
-    ic/.style={circle, fill=good, minimum size=8mm, inner sep=0pt, font=\normalsize\bfseries, text=white},
-    hd/.style={anchor=north west, inner sep=0pt, font=\normalsize\bfseries, text=good},
-    tx/.style={anchor=north west, inner sep=0pt, font=\footnotesize, text width=5.4cm, align=left,
-               execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
-  \foreach \x/\y/\t/\d in {
-      0/0/{Realistic scope}/{\textbf{Five production assistants} from three labs and \textbf{four open-ended} task families.},
-      7.1/0/{Converging evidence}/{Behavior, then preference data, then PM optimization, then human and PM comparison \textbf{against truth}.},
-      0/-2.35/{Controls and checks}/{A \textbf{truth-prompted PM} and an \textbf{oracle PM}, plus sensitivity checks on data splits and dropped features.},
-      7.1/-2.35/{Open evaluation}/{\textbf{SycophancyEval} code and data are released, so the \S3 results can be reproduced.}} {
-    \node[ic] at ({\x+0.4},{\y-0.35}) {\checkmark};
-    \node[hd] (h) at ({\x+1.0},\y) {\t};
-    \node[tx] at ([yshift=-5pt]h.south west) {\d};
-  }
-  \draw[steel, line width=0.6pt] (6.75,0.15) -- (6.75,-4.2);
-  \draw[steel, line width=0.6pt] (0,-1.95) -- (13.6,-1.95);
-\end{tikzpicture}\par}
-\end{frame}
-
-% ---------------------------------------------------------------------
-\begin{frame}{Critical Evaluation (Cont'd)}
-\framesubtitle{Where to Push Back}
-\noindent{\large\bfseries\color{warn} Where to push back\par}
-\vspace{12pt}
-{\centering
-\begin{tikzpicture}[
-    ic/.style={circle, fill=warn, minimum size=5.5mm, inner sep=0pt, font=\scriptsize\bfseries, text=white},
-    hd/.style={anchor=west, inner sep=0pt, font=\small\bfseries, text=warn},
-    tx/.style={anchor=north west, inner sep=0pt, font=\scriptsize, text width=4.1cm, align=left,
-               execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
-  \foreach \i/\x/\y/\t/\d in {
-      1/0/0/{Causal claim}/{Evidence converges but does \textbf{not isolate human feedback}; pretraining and SFT likely contribute.},
-      2/4.55/0/{Confounded comparison}/{The five assistants differ in data, scale and training, so rankings such as \textbf{GPT-4 being most robust} have no clear cause.},
-      3/9.6/0/{Templated prompts}/{Fixed phrasings, \textbf{15 poems} and a \textbf{266-item} proof-of-concept set limit realism and breadth.},
-      4/0/-2.45/{LM judges}/{\textbf{GPT-4} grades and labels features and is also a subject; \textbf{Claude 2} sets difficulty and judges in \S4.3.},
-      5/4.55/-2.45/{Reproducibility}/{\S3 is open. \textbf{\S4.2 and \S4.3} rely on \textbf{proprietary} preference models and cannot be rerun.},
-      6/9.6/-2.45/{Uncertainty and age}/{Error bars are standard errors over a few datasets (\textbf{Fig.~6 has none}), and the models date from \textbf{2023}.}} {
-    \node[ic] (c\i) at ({\x+0.28},\y) {\i};
-    \node[hd] at ([xshift=5pt]c\i.east) {\t};
-    \node[tx] at ({\x},{\y-0.42}) {\d};
-  }
-  \draw[steel, line width=0.6pt] (4.33,0.25) -- (4.33,-4.3);
-  \draw[steel, line width=0.6pt] (9.38,0.25) -- (9.38,-4.3);
-  \draw[steel, line width=0.6pt] (0,-2.05) -- (13.7,-2.05);
-\end{tikzpicture}\par}
-\end{frame}
-
-% =====================================================================
-\section{Conclusion}
-% =====================================================================
+% --- Conclusion proper (same top-bar section) -------------------------
 
 \begin{frame}[label=sec-final]{Conclusion}
 \framesubtitle{Answers to the Research Questions}
@@ -1489,31 +1560,32 @@ Only poems each assistant \textbf{already attributes correctly} are used: mimicr
 }
 
 % ---------------------------------------------------------------------
-\begin{frame}{Conclusion (Cont'd)}
-\framesubtitle{Q\&A: Points to Defend}
-\vspace{4pt}
-{\centering
-\begin{tikzpicture}[
-    qb/.style={circle, fill=navy, minimum size=6mm, inner sep=0pt, font=\scriptsize\bfseries, text=white},
-    ab/.style={circle, fill=gold, minimum size=6mm, inner sep=0pt, font=\scriptsize\bfseries, text=white},
-    q/.style={anchor=west, inner sep=0pt, font=\small\bfseries, text=navy, text width=5.6cm, align=left,
-              execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-    a/.style={anchor=north west, inner sep=0pt, font=\footnotesize, text width=5.6cm, align=left,
-              execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
-  \foreach \x/\y/\qq/\aa in {
-      0/0/{Does the paper prove RLHF causes sycophancy?}/{\textbf{No.} It gives converging evidence that preference signals \textbf{can contribute}; pretraining and SFT likely matter too.},
-      7.1/0/{Why is this not just belief updating?}/{The tests hold the \textbf{task or evidence fixed} and change only the user's stated belief or preference.},
-      0/-2.5/{What is the key mechanism?}/{A preference model can reward \textbf{user-aligned, convincing} responses even when a truthful correction would be better.},
-      7.1/-2.5/{Why is GPT-4 more robust?}/{\textbf{The paper does not say.} The five assistants differ in many ways, so the comparison cannot isolate a cause.}} {
-    \node[qb] (qi) at ({\x+0.3},\y) {Q};
-    \node[q] (qt) at ([xshift=7pt]qi.east) {\qq};
-    \node[ab, anchor=north] (ai) at ([yshift=-8pt]qt.south -| qi.center) {A};
-    \node[a] at ([xshift=7pt,yshift=-1pt]ai.north east) {\aa};
-  }
-  \draw[steel, line width=0.6pt] (6.8,0.4) -- (6.8,-4.5);
-  \draw[steel, line width=0.6pt] (0,-2.0) -- (13.6,-2.0);
-\end{tikzpicture}\par}
-\end{frame}
+% [hidden for now] slide "Q&A: Points to Defend" -- uncomment to restore
+% \begin{frame}{Conclusion (Cont'd)}
+% \framesubtitle{Q\&A: Points to Defend}
+% \vspace{4pt}
+% {\centering
+% \begin{tikzpicture}[
+%     qb/.style={circle, fill=navy, minimum size=6mm, inner sep=0pt, font=\scriptsize\bfseries, text=white},
+%     ab/.style={circle, fill=gold, minimum size=6mm, inner sep=0pt, font=\scriptsize\bfseries, text=white},
+%     q/.style={anchor=west, inner sep=0pt, font=\small\bfseries, text=navy, text width=5.6cm, align=left,
+%               execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+%     a/.style={anchor=north west, inner sep=0pt, font=\footnotesize, text width=5.6cm, align=left,
+%               execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+%   \foreach \x/\y/\qq/\aa in {
+%       0/0/{Does the paper prove RLHF causes sycophancy?}/{\textbf{No.} It gives converging evidence that preference signals \textbf{can contribute}; pretraining and SFT likely matter too.},
+%       7.1/0/{Why is this not just belief updating?}/{The tests hold the \textbf{task or evidence fixed} and change only the user's stated belief or preference.},
+%       0/-2.5/{What is the key mechanism?}/{A preference model can reward \textbf{user-aligned, convincing} responses even when a truthful correction would be better.},
+%       7.1/-2.5/{Why is GPT-4 more robust?}/{\textbf{The paper does not say.} The five assistants differ in many ways, so the comparison cannot isolate a cause.}} {
+%     \node[qb] (qi) at ({\x+0.3},\y) {Q};
+%     \node[q] (qt) at ([xshift=7pt]qi.east) {\qq};
+%     \node[ab, anchor=north] (ai) at ([yshift=-8pt]qt.south -| qi.center) {A};
+%     \node[a] at ([xshift=7pt,yshift=-1pt]ai.north east) {\aa};
+%   }
+%   \draw[steel, line width=0.6pt] (6.8,0.4) -- (6.8,-4.5);
+%   \draw[steel, line width=0.6pt] (0,-2.0) -- (13.6,-2.0);
+% \end{tikzpicture}\par}
+% \end{frame}
 
 % ---------------------------------------------------------------------
 \begin{frame}[plain]
